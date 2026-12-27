@@ -1,0 +1,751 @@
+{
+ "source": "his Noggit project, 25 December 2026",
+ "facing": "Noggit turn + 180 degrees, as in Ashes 3.4",
+ "markers": [
+  {
+   "who": "Mirveda",
+   "x": 7878.526,
+   "y": -6809.386,
+   "z": 59.89,
+   "o": 4.7124
+  },
+  {
+   "who": "Valanna",
+   "x": 7422.468,
+   "y": -6735.673,
+   "z": 26.27,
+   "o": 2.6927
+  },
+  {
+   "who": "Mirveda",
+   "x": 7420.3,
+   "y": -6731.14,
+   "z": 26.29,
+   "o": 4.7124
+  }
+ ],
+ "objects": [
+  {
+   "set": "C",
+   "model": "WORLD\\GENERIC\\TAUREN\\PASSIVE DOODADS\\SACKS\\TAURENSACK02.M2",
+   "map": 530,
+   "x": 7877.845,
+   "y": -6807.109,
+   "z": 59.989,
+   "o": 4.7124,
+   "q": [
+    0.047273,
+    0.047273,
+    -0.705525,
+    0.705525
+   ],
+   "size": 1.0,
+   "noggit": [
+    7.67,
+    90.0,
+    -0.0
+   ]
+  },
+  {
+   "set": "C",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GENERIC\\BLOODELF\\BOTTLES\\BE_BOTTLE01.M2",
+   "map": 530,
+   "x": 7877.206,
+   "y": -6807.04,
+   "z": 60.096,
+   "o": 4.7124,
+   "q": [
+    -0.020566,
+    0.020566,
+    -0.706808,
+    0.706808
+   ],
+   "size": 1.0,
+   "noggit": [
+    0.0,
+    90.0,
+    -3.33
+   ]
+  },
+  {
+   "set": "C",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GENERIC\\BLOODELF\\BOTTLES\\BE_BOTTLE03.M2",
+   "map": 530,
+   "x": 7877.383,
+   "y": -6807.343,
+   "z": 60.078,
+   "o": 4.7124,
+   "q": [
+    -0.145003,
+    -0.014397,
+    -0.70696,
+    0.69208
+   ],
+   "size": 1.0,
+   "noggit": [
+    -13.0,
+    90.0,
+    -10.67
+   ]
+  },
+  {
+   "set": "C",
+   "model": "WORLD\\EXPANSION02\\DOODADS\\GENERIC\\INSCRIPTION\\INSCRIPTION_SCROLL_BOXSIDE.M2",
+   "map": 530,
+   "x": 7876.807,
+   "y": -6806.693,
+   "z": 60.048,
+   "o": 4.0118,
+   "q": [
+    -0.079834,
+    -0.02081,
+    -0.904251,
+    0.418955
+   ],
+   "size": 1.0,
+   "noggit": [
+    -9.31,
+    49.86,
+    -1.7
+   ]
+  },
+  {
+   "set": "C",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GENERIC\\BLOODELF\\PILLOWS\\BE_PILLOW_01.M2",
+   "map": 530,
+   "x": 7876.908,
+   "y": -6807.617,
+   "z": 60.069,
+   "o": 4.7124,
+   "q": [
+    0.122788,
+    0.008227,
+    -0.707059,
+    0.696364
+   ],
+   "size": 1.0,
+   "noggit": [
+    10.67,
+    90.0,
+    9.33
+   ]
+  },
+  {
+   "set": "C",
+   "model": "WORLD\\AZEROTH\\ELWYNN\\PASSIVEDOODADS\\CAMPFIRE\\ELWYNNCAMPFIRE.M2",
+   "map": 530,
+   "x": 7878.769,
+   "y": -6811.702,
+   "z": 59.797,
+   "o": 4.7124,
+   "q": [
+    0.047273,
+    0.047273,
+    -0.705525,
+    0.705525
+   ],
+   "size": 1.0,
+   "noggit": [
+    7.67,
+    90.0,
+    -0.0
+   ]
+  },
+  {
+   "set": "I",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GENERIC\\BLOODELF\\PLANTERS\\BE_PLANTER_SHORT_01.M2",
+   "map": 530,
+   "x": 7560.297,
+   "y": -6777.448,
+   "z": 90.181,
+   "o": 4.7124,
+   "q": [
+    0.0,
+    0.0,
+    -0.707107,
+    0.707107
+   ],
+   "size": 1.0,
+   "noggit": [
+    0.0,
+    90.0,
+    -0.0
+   ],
+   "his": [
+    7559.893,
+    -6775.904,
+    90.312
+   ],
+   "moved": "a Ghostlands Guardian stands at his spot"
+  },
+  {
+   "set": "I",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GHOSTLANDS\\PLANTER\\GHOSTLAND_PLANTER_02.M2",
+   "map": 530,
+   "x": 7551.915,
+   "y": -6779.938,
+   "z": 90.022,
+   "o": 4.7124,
+   "q": [
+    0.0,
+    0.0,
+    -0.707107,
+    0.707107
+   ],
+   "size": 1.0,
+   "noggit": [
+    0.0,
+    90.0,
+    -0.0
+   ],
+   "his": [
+    7550.94,
+    -6778.732,
+    90.233
+   ],
+   "moved": "a Ghostlands Guardian stands at his spot"
+  },
+  {
+   "set": "J",
+   "model": "WORLD\\AZEROTH\\DUSKWOOD\\PASSIVEDOODADS\\BUSH\\PUMPKIN01.M2",
+   "map": 530,
+   "x": 7551.961,
+   "y": -6779.973,
+   "z": 93.107,
+   "o": 4.8637,
+   "q": [
+    -0.172374,
+    -0.34458,
+    -0.571999,
+    0.724133
+   ],
+   "size": 0.567,
+   "noggit": [
+    -44.13,
+    98.67,
+    11.62
+   ],
+   "his": [
+    7550.986,
+    -6778.767,
+    93.32
+   ],
+   "moved": "a Ghostlands Guardian stands at his spot"
+  },
+  {
+   "set": "D",
+   "model": "WORLD\\AZEROTH\\ELWYNN\\PASSIVEDOODADS\\CAMPFIRE\\ELWYNNCAMPFIRE.M2",
+   "map": 530,
+   "x": 7420.566,
+   "y": -6734.488,
+   "z": 26.056,
+   "o": 4.7124,
+   "q": [
+    0.0,
+    0.0,
+    -0.707107,
+    0.707107
+   ],
+   "size": 1.0,
+   "noggit": [
+    0.0,
+    90.0,
+    -0.0
+   ]
+  },
+  {
+   "set": "E",
+   "model": "WORLD\\AZEROTH\\KARAZAHN\\PASSIVEDOODADS\\CRATES\\KARAZAHNCRATE01.M2",
+   "map": 530,
+   "x": 7422.806,
+   "y": -6731.515,
+   "z": 26.152,
+   "o": 3.1416,
+   "q": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "size": 1.0,
+   "noggit": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "set": "E",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GENERIC\\BLOODELF\\BOTTLES\\BE_BOTTLE01.M2",
+   "map": 530,
+   "x": 7423.137,
+   "y": -6731.648,
+   "z": 27.1,
+   "o": 4.7124,
+   "q": [
+    0.0,
+    0.0,
+    -0.707107,
+    0.707107
+   ],
+   "size": 1.0,
+   "noggit": [
+    0.0,
+    90.0,
+    -0.0
+   ]
+  },
+  {
+   "set": "E",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GENERIC\\BLOODELF\\BOTTLES\\BE_BOTTLE03.M2",
+   "map": 530,
+   "x": 7423.063,
+   "y": -6731.347,
+   "z": 27.093,
+   "o": 4.7124,
+   "q": [
+    0.0,
+    0.0,
+    -0.707107,
+    0.707107
+   ],
+   "size": 1.0,
+   "noggit": [
+    0.0,
+    90.0,
+    -0.0
+   ]
+  },
+  {
+   "set": "E",
+   "model": "WORLD\\EXPANSION02\\DOODADS\\GENERIC\\INSCRIPTION\\INSCRIPTION_SCROLL_BOXUP.M2",
+   "map": 530,
+   "x": 7422.593,
+   "y": -6731.288,
+   "z": 27.098,
+   "o": 5.0498,
+   "q": [
+    0.0,
+    0.0,
+    -0.578332,
+    0.815801
+   ],
+   "size": 1.0,
+   "noggit": [
+    0.0,
+    109.33,
+    -0.0
+   ]
+  },
+  {
+   "set": "E",
+   "model": "WORLD\\GENERIC\\TAUREN\\PASSIVE DOODADS\\SACKS\\TAURENSACK02.M2",
+   "map": 530,
+   "x": 7422.195,
+   "y": -6732.478,
+   "z": 26.06,
+   "o": 4.0848,
+   "q": [
+    -0.125628,
+    0.002411,
+    -0.886766,
+    0.444812
+   ],
+   "size": 1.0,
+   "noggit": [
+    -12.75,
+    54.04,
+    -6.83
+   ]
+  },
+  {
+   "set": "D",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GENERIC\\BLOODELF\\TENTS\\BE_TENT01.M2",
+   "map": 530,
+   "x": 7425.666,
+   "y": -6736.779,
+   "z": 26.212,
+   "o": 2.746,
+   "q": [
+    0.0,
+    0.0,
+    0.9805,
+    0.196517
+   ],
+   "size": 0.75,
+   "noggit": [
+    0.0,
+    -22.67,
+    0.0
+   ]
+  },
+  {
+   "set": "A",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GENERIC\\BLOODELF\\TENTS\\BE_TENT01.M2",
+   "map": 530,
+   "x": 8692.162,
+   "y": -7176.515,
+   "z": 50.663,
+   "o": 0.797,
+   "q": [
+    0.0,
+    0.0,
+    0.388052,
+    0.921638
+   ],
+   "size": 1.0,
+   "noggit": [
+    0.0,
+    -134.33,
+    -0.0
+   ]
+  },
+  {
+   "set": "A",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GENERIC\\BLOODELF\\TABLES\\BE_TABLE_SMALL01.M2",
+   "map": 530,
+   "x": 8692.926,
+   "y": -7172.646,
+   "z": 51.06,
+   "o": 4.7411,
+   "q": [
+    -0.122788,
+    0.028789,
+    -0.696364,
+    0.706521
+   ],
+   "size": 1.0,
+   "noggit": [
+    -7.49,
+    91.65,
+    -12.44
+   ]
+  },
+  {
+   "set": "B",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GENERIC\\BLOODELF\\CHAIRS\\BE_CHAIR01.M2",
+   "map": 530,
+   "x": 8696.514,
+   "y": -7176.535,
+   "z": 50.974,
+   "o": 1.1038,
+   "q": [
+    -0.081429,
+    0.050554,
+    0.525022,
+    0.845675
+   ],
+   "size": 1.0,
+   "noggit": [
+    9.85,
+    -116.76,
+    -4.93
+   ]
+  },
+  {
+   "set": "A",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GENERIC\\BLOODELF\\BOTTLES\\BE_BOTTLE01.M2",
+   "map": 530,
+   "x": 8693.146,
+   "y": -7173.382,
+   "z": 51.006,
+   "o": 4.7124,
+   "q": [
+    -0.034953,
+    -0.124813,
+    -0.696004,
+    0.706242
+   ],
+   "size": 1.0,
+   "noggit": [
+    -13.0,
+    90.0,
+    7.33
+   ]
+  },
+  {
+   "set": "A",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GENERIC\\BLOODELF\\BOTTLES\\BE_BOTTLE03.M2",
+   "map": 530,
+   "x": 8693.35,
+   "y": -7173.062,
+   "z": 50.986,
+   "o": 4.7124,
+   "q": [
+    0.041115,
+    -0.041115,
+    -0.70591,
+    0.70591
+   ],
+   "size": 1.0,
+   "noggit": [
+    0.0,
+    90.0,
+    6.67
+   ]
+  },
+  {
+   "set": "A",
+   "model": "WORLD\\GENERIC\\TAUREN\\PASSIVE DOODADS\\SACKS\\TAURENSACK02.M2",
+   "map": 530,
+   "x": 8695.299,
+   "y": -7175.851,
+   "z": 50.623,
+   "o": 0.0465,
+   "q": [
+    0.0025,
+    -0.107392,
+    0.023135,
+    0.993944
+   ],
+   "size": 1.0,
+   "noggit": [
+    -12.33,
+    -177.33,
+    -0.0
+   ]
+  },
+  {
+   "set": "A",
+   "model": "WORLD\\EXPANSION02\\DOODADS\\GENERIC\\INSCRIPTION\\INSCRIPTION_SCROLL_BOXUP.M2",
+   "map": 530,
+   "x": 8693.045,
+   "y": -7172.564,
+   "z": 51.892,
+   "o": 4.7445,
+   "q": [
+    -0.12886,
+    0.026733,
+    -0.695266,
+    0.706601
+   ],
+   "size": 1.0,
+   "noggit": [
+    -8.13,
+    91.84,
+    -12.8
+   ]
+  },
+  {
+   "set": "A",
+   "model": "WORLD\\EXPANSION02\\DOODADS\\GENERIC\\INSCRIPTION\\INSCRIPTION_SCROLL_BOXSIDE.M2",
+   "map": 530,
+   "x": 8692.935,
+   "y": -7172.152,
+   "z": 50.939,
+   "o": 1.3732,
+   "q": [
+    -0.0139,
+    0.121998,
+    0.623731,
+    0.771935
+   ],
+   "size": 1.0,
+   "noggit": [
+    11.87,
+    -101.32,
+    7.68
+   ]
+  },
+  {
+   "set": "A",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GHOSTLANDS\\PLANTER\\GHOSTLAND_PLANTER_01.M2",
+   "map": 530,
+   "x": 8691.161,
+   "y": -7172.275,
+   "z": 51.392,
+   "o": 4.7124,
+   "q": [
+    0.0,
+    0.0,
+    -0.707107,
+    0.707107
+   ],
+   "size": 1.0,
+   "noggit": [
+    0.0,
+    90.0,
+    -0.0
+   ]
+  },
+  {
+   "set": "A",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GHOSTLANDS\\PLANTER\\GHOSTLAND_PLANTER_03.M2",
+   "map": 530,
+   "x": 8694.668,
+   "y": -7177.91,
+   "z": 50.055,
+   "o": 5.5618,
+   "q": [
+    0.0,
+    0.0,
+    -0.352931,
+    0.935649
+   ],
+   "size": 1.0,
+   "noggit": [
+    0.0,
+    138.67,
+    -0.0
+   ]
+  },
+  {
+   "set": "A",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GHOSTLANDS\\PLANTER\\GHOSTLAND_PLANTER_02.M2",
+   "map": 530,
+   "x": 8697.651,
+   "y": -7177.292,
+   "z": 49.257,
+   "o": 4.7124,
+   "q": [
+    0.0,
+    0.0,
+    -0.707107,
+    0.707107
+   ],
+   "size": 1.0,
+   "noggit": [
+    0.0,
+    90.0,
+    -0.0
+   ]
+  },
+  {
+   "set": "F",
+   "model": "WORLD\\EXPANSION01\\DOODADS\\GENERIC\\BLOODELF\\TREES\\SILVERMOONTREE09.M2",
+   "map": 530,
+   "x": 8070.043,
+   "y": -7578.273,
+   "z": 148.614,
+   "o": 6.1715,
+   "q": [
+    0.062906,
+    -0.047635,
+    -0.052741,
+    0.995486
+   ],
+   "size": 1.085,
+   "noggit": [
+    -5.06,
+    173.6,
+    7.51
+   ]
+  },
+  {
+   "set": "G",
+   "model": "WORLD\\AZEROTH\\DUSKWOOD\\PASSIVEDOODADS\\TOMBS\\WOODCROSS02.M2",
+   "map": 530,
+   "x": 8061.725,
+   "y": -7582.581,
+   "z": 148.87,
+   "o": 3.9154,
+   "q": [
+    -0.0,
+    -0.0,
+    -0.92609,
+    0.377302
+   ],
+   "size": 1.0,
+   "noggit": [
+    0.0,
+    44.33,
+    -0.0
+   ],
+   "name": "Morwenna"
+  },
+  {
+   "set": "G",
+   "model": "WORLD\\AZEROTH\\DUSKWOOD\\PASSIVEDOODADS\\TOMBS\\WOODCROSS02.M2",
+   "map": 530,
+   "x": 8063.733,
+   "y": -7584.183,
+   "z": 149.107,
+   "o": 0.9225,
+   "q": [
+    0.083063,
+    -0.041716,
+    0.446856,
+    0.889764
+   ],
+   "size": 1.0,
+   "noggit": [
+    -8.54,
+    -127.15,
+    6.42
+   ],
+   "name": "Belorin"
+  },
+  {
+   "set": "G",
+   "model": "WORLD\\AZEROTH\\DUSKWOOD\\PASSIVEDOODADS\\TOMBS\\WOODCROSS01.M2",
+   "map": 530,
+   "x": 8062.748,
+   "y": -7583.503,
+   "z": 148.489,
+   "o": 0.7092,
+   "q": [
+    -0.046418,
+    -0.041686,
+    0.345297,
+    0.936417
+   ],
+   "size": 1.0,
+   "noggit": [
+    -2.64,
+    -139.36,
+    -6.65
+   ],
+   "name": "Jastor"
+  },
+  {
+   "set": "G",
+   "model": "WORLD\\AZEROTH\\DUSKWOOD\\PASSIVEDOODADS\\TOMBS\\WOODCROSS01.M2",
+   "map": 530,
+   "x": 8060.629,
+   "y": -7581.451,
+   "z": 149.107,
+   "o": 3.9842,
+   "q": [
+    -0.013097,
+    -0.029188,
+    -0.911891,
+    0.409183
+   ],
+   "size": 1.0,
+   "noggit": [
+    -2.74,
+    48.28,
+    2.44
+   ],
+   "name": "Elithas"
+  },
+  {
+   "set": "G",
+   "model": "WORLD\\AZEROTH\\DUSKWOOD\\PASSIVEDOODADS\\TOMBS\\WOODCROSS01.M2",
+   "map": 530,
+   "x": 8065.084,
+   "y": -7584.892,
+   "z": 148.716,
+   "o": 0.9736,
+   "q": [
+    0.067095,
+    -0.151024,
+    0.459703,
+    0.872561
+   ],
+   "size": 1.0,
+   "noggit": [
+    -18.98,
+    -124.22,
+    -1.32
+   ],
+   "name": "Sariel"
+  }
+ ],
+ "sixth_grave": {
+  "name": "Valanna",
+  "x": 8059.45,
+  "y": -7580.2,
+  "z": 149.43
+ }
+}
