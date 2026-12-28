@@ -15,6 +15,27 @@
 
 **World of Warcraft: Children of the Sun** is a story-driven Classic+ expansion for the Blood Elves. A series of quest expansions that slowly build towards the discovery of Dire Maul, and the secret that doomed its people. The campaign adds quests to the various Blood Elf NPC's in the vanilla world, and introduces new phased content in Azshara. Of around 108 quests, ranging from level 1 to 60, it adds to the lore of Dire Maul, and the uncanny similarities of their own plight, and that of the old city.
 
+## Features
+
+<img src="assets/dire-maul-campaign.png">
+
+The Blood Elves story abruptly ended after Ghostlands, which continued only after the Dark Portal at level 60; though many Blood Elven advisors have been placed throughout Azeroth. As such, their presence now builds towards the great mystery of Eldre'Thalas; Dire Maul. Each advisor throughout the world finds glimpses of this ancient city, and the promise it holds for their own plight. **The Children of the Sun** creates a long build up for the end-game content, with a few alterations at the end; such as the introduction of alternative versions of Quel'Serrar for spellcasters and hunters; reworked original quests, and a connected narrative from level 1 to 60.
+
+<img src="assets/phased-events.png">
+
+As with **Ashes of Lordaeron**, phased events are present here as well; from small narrative moments between two characters, the battle for Deatholme, to reliving the memory of the fall of Eldarath in Azshara, 10,000 years ago. Overworld content has also received small consequences that remain throughout your character's playthrough: certain NPC's will disappear depending on their quest resolution, previously dangerous areas will become friendly.
+
+<img src="assets/scripted-battles.png">
+
+To compliment the phased events, and give solo play a viable approach, followers accompany you into dangerous areas and fight by your side. During the fall of Eldarath, you stand against the Burning Legion with its Night Elven defenders, fighting to the last. A new mechanic has been added to these events, where if you die, another friendly NPC will haul you back up on spot so you can fight again (no resurrection or corpse running required). To make the player feel as if he's part of the struggle, NPC kills count towards your own, so there is no rush for who will give the killing blow.
+
+## Future Plans
+
+Further world additions and phased content will be implemented in the future, connecting the different campaign mods on offer. The next update will feature more phased events in Dire Maul, in the same style as the memory of Eldarath in Azshara.
+- Ghostlands war effort phased content
+- Dire Maul additions
+- World and landscape changes
+
 ## Requirements
 - AzerothCore WotLK, master branch. Developed and tested at commit `5b770ccdfaca790c0037c6ca0a753a39e0202c91` (28 Nov 2026).
 - A WoW 3.3.5a (12340) client.
