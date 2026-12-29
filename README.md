@@ -13,7 +13,7 @@
   <img src="assets/children-of-the-sun-logo.png" width="400">
 </p>
 
-**World of Warcraft: Children of the Sun** is a story-driven Classic+ expansion for the Blood Elves. A series of quest expansions that slowly build towards the discovery of Dire Maul, and the secret that doomed its people. The campaign adds quests to the various Blood Elf NPC's in the vanilla world, and introduces new phased content in Azshara. Of around 108 quests, ranging from level 1 to 60, it adds to the lore of Dire Maul, and the uncanny similarities of their own plight, and that of the old city.
+**World of Warcraft: Children of the Sun** is a story-driven Classic+ expansion for the Blood Elves. A series of quest expansions that slowly build towards the discovery of Dire Maul, and the secret that doomed its people. The campaign adds quests to the various Blood Elf NPC's in the vanilla world, and introduces new phased content in Azshara. Of around 117 quests, ranging from level 1 to 60, it adds to the lore of Dire Maul, and the uncanny similarities of their own plight, and that of the old city.
 
 ## Features
 
@@ -31,15 +31,14 @@ To compliment the phased events, and give solo play a viable approach, followers
 
 ## Future Plans
 
-Further world additions and phased content will be implemented in the future, connecting the different campaign mods on offer. The next update will feature more phased events in Dire Maul, in the same style as the memory of Eldarath in Azshara.
+Further world additions and phased content will be implemented in the future, connecting the different campaign mods on offer.
 - Ghostlands war effort phased content
-- Dire Maul additions
-- World and landscape changes
+- More world and landscape changes
 
 ## Requirements
 - AzerothCore WotLK, master branch. Developed and tested at commit `5b770ccdfaca790c0037c6ca0a753a39e0202c91` (28 Nov 2026).
 - A WoW 3.3.5a (12340) client.
-- [**mod-cornerstone**](https://github.com/sacristamortis/mod-cornerstone) 1.0.0 or newer, the shared base of these campaigns. It brings the client patch `patch-X.MPQ`.
+- [**mod-cornerstone**](https://github.com/sacristamortis/mod-cornerstone) 1.1.0 or newer, the shared base of these campaigns. It brings the client patch `patch-X.MPQ`.
 - [mod-individual-progression](https://github.com/ZhengPeiRu21/mod-individual-progression).
 - In `worldserver.conf`: `EnablePlayerSettings = 1` and `DBC.EnforceItemAttributes = 0`, as Individual Progression asks for too. Without the first one the scenes forget what a character has already done.
 
@@ -49,7 +48,7 @@ It works with [**The Ashes of Lordaeron**](https://github.com/sacristamortis/mod
 1. Back up your world and character databases.
 2. Put `mod-cornerstone` and this module into the `modules` folder of your AzerothCore source. The folders must be called exactly `mod-cornerstone` and `mod-children-of-the-sun`: a ZIP from GitHub's green button unpacks as `...-main`, so rename it, or take the ZIP of the release. Run CMake and build the server again.
 3. Follow the README of mod-cornerstone for the client patch and the server maps. Delete the client's `Cache` folder.
-4. Start the worldserver. The SQL applies by itself, also over an older version.
+4. Start the worldserver. The SQL applies by itself, also over an older version. Coming from 1.0.0, update mod-cornerstone to 1.1.0 at the same time: every player needs its new `patch-X.MPQ`, and the server needs new maps.
 
 **After an update of mod-individual-progression** run `tools/reapply.sql` on the world database and restart the server.
 

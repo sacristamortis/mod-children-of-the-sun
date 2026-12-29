@@ -12,7 +12,7 @@
 #include <algorithm>
 namespace
 {
-constexpr uint32 Needed = 10000;      // Cornerstone 1.0.0
+constexpr uint32 Needed = 10100;      // Cornerstone 1.1.0
 class cots_core_check final : public WorldScript
 {
 public:
@@ -20,10 +20,10 @@ public:
     void OnStartup() override
     {
         QueryResult there = WorldDatabase.Query("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'campaign_core'");
-        if (!there || !there->Fetch()[0].Get<uint64>()) { LOG_ERROR("module", "Children of the Sun needs mod-cornerstone, and it is not installed. Some tents and planters will be missing."); return; }
+        if (!there || !there->Fetch()[0].Get<uint64>()) { LOG_ERROR("module", "Children of the Sun needs mod-cornerstone, and it is not installed. Some of the objects will be missing."); return; }
         QueryResult r = WorldDatabase.Query("SELECT version, number FROM campaign_core");
-        if (!r || r->Fetch()[1].Get<uint32>() < Needed) LOG_ERROR("module", "Children of the Sun needs mod-cornerstone 1.0.0 or newer. Installed: {}.", r ? r->Fetch()[0].Get<std::string>() : "none");
-        else LOG_INFO("module", "Children of the Sun 2.0.0, on Cornerstone {}", r->Fetch()[0].Get<std::string>());
+        if (!r || r->Fetch()[1].Get<uint32>() < Needed) LOG_ERROR("module", "Children of the Sun needs mod-cornerstone 1.1.0 or newer, or some of its objects are missing. Installed: {}.", r ? r->Fetch()[0].Get<std::string>() : "none");
+        else LOG_INFO("module", "Children of the Sun 1.1.0, on Cornerstone {}", r->Fetch()[0].Get<std::string>());
     }
 };
 class cots_experience final : public PlayerScript

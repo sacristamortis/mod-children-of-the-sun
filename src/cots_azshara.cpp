@@ -16,7 +16,7 @@ using namespace Cots;
 constexpr uint32 Tick = 500, TeleportFlash = 41232, WhiteLight = 9700155, GhostVisual = 22650;
 constexpr float SeeFar = 110.0f, SeeHigh = 50.0f, AwayFrom = 35.0f;
 constexpr bool Does = true, Says = false;
-constexpr Place Camp{ 1, 3603.0f, -4399.0f, 116.0f, 0.0f }, Cliff{ 1, 3675.1118f, -5046.604f, 136.15367f, 4.1386523f };
+constexpr Place Camp{ 1, 3567.0f, -4399.5f, 112.0f, 0.0f }, Cliff{ 1, 3675.1118f, -5046.604f, 136.15367f, 4.1386523f };
 constexpr Place Hall{ 1, 1917.6f, -4127.9f, 43.3f, 2.18f };              // before the ambassador
 constexpr Place Seat{ 1, 3986.848f, -4775.987f, 304.6715f, 0.6695048f }, Middle{ 1, 3993.6f, -4771.6f, 304.8f, 0.0f };
 
@@ -40,14 +40,14 @@ uint32 Count(Player* p, uint32 quest, uint32 credit) { return p->GetReqKillOrCas
 // ---- what is said: who, to whom he turns (Him: the player), how long after the line before (0: as long as that one takes to read), gesture
 constexpr uint32 Nobody = 1000, Him = 1001;
 constexpr Line AtTheEdge[] = {
-    { SlotWalkMirveda, Nobody, 4500, EMOTE_ONESHOT_POINT, Says, "People lived down there. Four of them are still talking to us." },
-    { SlotWalkValanna, SlotWalkMirveda, 0, EMOTE_ONESHOT_TALK, Says, "Then let's hear them out." },
-    { SlotWalkValanna, Him, 4500, EMOTE_ONESHOT_POINT, Says, "The streets are full of naga. Back to Valormok! We clear the city first." } };
+    { SlotWalkMirveda, Nobody, 4500, EMOTE_ONESHOT_POINT, Says, "Our ancestors lived down there. Four of them still speak to us." },
+    { SlotWalkValanna, SlotWalkMirveda, 0, EMOTE_ONESHOT_TALK, Says, "Then we owe them a hearing." },
+    { SlotWalkValanna, Him, 4500, EMOTE_ONESHOT_POINT, Says, "The streets belong to the naga. Back to Valormok! We clear the city first." } };
 constexpr Line WhoWasThat[] = {
     { SlotRuinNemeth, SlotRuinMirveda, 3000, EMOTE_ONESHOT_QUESTION, Says, "Who was that?" },
-    { SlotRuinMirveda, SlotRuinNemeth, 0, EMOTE_ONESHOT_NO, Says, "I have no idea. He had no part in the spell!" },
-    { SlotRuinValanna, SlotRuinMirveda, 0, EMOTE_ONESHOT_TALK, Says, "He was calling to them, and they were already dead." },
-    { SlotRuinMirveda, SlotRuinValanna, 0, EMOTE_ONESHOT_QUESTION, Says, "\"Nobody here is hungry.\" Can you imagine that?" } };
+    { SlotRuinMirveda, SlotRuinNemeth, 0, EMOTE_ONESHOT_NO, Says, "Nobody of Eldarath. He had no part in the spell!" },
+    { SlotRuinValanna, SlotRuinMirveda, 0, EMOTE_ONESHOT_TALK, Says, "He called out to a dead city. And he was alive." },
+    { SlotRuinMirveda, SlotRuinValanna, 0, EMOTE_ONESHOT_QUESTION, Says, "\"Nobody here is hungry.\" Do you understand what that means?" } };
 enum Seats_ : uint32 { Amb = SlotSeats, Pyr, Mir, Val, Nem, Sar, Cae, Bal, Cys, Bra, Vae };
 // the eleven who sit in the circle. The place between Balandar and Braelyn stays empty: it was Elosai's
 struct Chair { uint32 entry; Place at; };
@@ -60,6 +60,11 @@ void PutLight(Player* p, State& s)
 {
     if (GameObject* g = p->SummonGameObject(WhiteLight, Middle.x, Middle.y, Floor(p, Middle.x, Middle.y, Middle.z), 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 600, false)) s.light = g->GetGUID();
     for (uint32 i = Pyr; i <= Vae; ++i) if (Creature* c = Find(p, s.cast[i])) c->SetFacingTo(c->GetAngle(Middle.x, Middle.y));      // all of them look at it
+}
+void TakeLight(Player* p, State& s)
+{
+    if (s.light && p->IsInWorld()) if (GameObject* g = ObjectAccessor::GetGameObject(*p, s.light)) g->Delete();
+    s.light.Clear();
 }
 // the prince himself, as they saw him in the deep: a shape of light between them, for as long as his voice lasts
 void PrinceComes(Player* p, State& s)
@@ -75,37 +80,38 @@ void Leave(Player* p, State& s, uint32 seat)
     s.cast[seat].Clear();
 }
 void BraelynLeaves(Player* p, State& s) { Leave(p, s, Bra); }
-void PrinceGoes(Player* p, State& s) { Leave(p, s, SlotVoice); }
+// the light goes with him, at the moment when he vanishes
+void PrinceGoes(Player* p, State& s) { Leave(p, s, SlotVoice); p->m_Events.AddEventAtOffset([p] { if (p->IsInWorld()) TakeLight(p, Of(p)); }, 900ms); }
 template <uint32 A, uint32 B> void TwoLeave(Player* p, State& s) { Leave(p, s, A); if (B != A) Leave(p, s, B); }
 void AllSalute(Player* p, State& s)
 {
     for (uint32 i = Pyr; i <= Vae; ++i) if (Creature* c = Find(p, s.cast[i])) { c->HandleEmoteCommand(EMOTE_ONESHOT_SALUTE); if (i != Amb) Tell(p, c, 0, Says, "Kael'thas Sunstrider!"); }
 }
 constexpr Line Council[] = {
-    { Pyr, Amb, 5000, EMOTE_ONESHOT_QUESTION, Says, "A summons without a seal, at the end of the world. This had better be serious, Ambassador." },
-    { Amb, Pyr, 0, EMOTE_ONESHOT_TALK, Says, "Listen." },
+    { Pyr, Amb, 5000, EMOTE_ONESHOT_QUESTION, Says, "You summon the envoys of Quel'Thalas to the edge of the world without a word of explanation. I trust that you have cause, Ambassador." },
+    { Amb, Pyr, 0, EMOTE_ONESHOT_TALK, Says, "I have. Listen, and judge for yourselves." },
     { Amb, Nobody, 2500, EMOTE_ONESHOT_KNEEL, Does, "Dawnsinger lays the splinter into the light.", PutLight },
     { SlotVoice, Nobody, 3500, EMOTE_ONESHOT_TALK, Says, "The Well is gone, but my city still stands. Nobody here is hungry, and nobody dies.", PrinceComes },
     { SlotVoice, Nobody, 7500, EMOTE_ONESHOT_TALK, Says, "Come to Eldre'Thalas, in the southern forests. There is enough for everyone." },
     { Nobody, Nobody, 7000, 0, Does, nullptr, PrinceGoes },
-    { Pyr, Mir, 2500, EMOTE_ONESHOT_QUESTION, Says, "Is it genuine?" },
-    { Mir, Pyr, 0, EMOTE_ONESHOT_YES, Says, "I've tested it every way I know. He spoke those words soon after the Sundering, and he meant them." },
-    { Sar, Mir, 0, EMOTE_ONESHOT_EXCLAMATION, Says, "That was ten thousand years ago! The place could be dust by now." },
-    { Cae, Sar, 0, EMOTE_ONESHOT_NO, Says, "It's still standing. There is an elven ruin in Feralas, older than our exile. The orcs call it Dire Maul." },
-    { Bal, Cae, 0, EMOTE_ONESHOT_TALK, Says, "Ogres live in the north of it. None of them will go near the western gate. The lights behind it are still burning." },
-    { Cys, Bal, 9000, EMOTE_ONESHOT_TALK, Says, "Then somebody is alive in there." },
-    { Bra, Cys, 0, EMOTE_ONESHOT_LAUGH, Says, "Or something is. You're chasing an echo! There's real power in Felwood, and I'm going to take it." },
+    { Pyr, Mir, 2500, EMOTE_ONESHOT_QUESTION, Says, "Can you prove that this is genuine?" },
+    { Mir, Pyr, 0, EMOTE_ONESHOT_YES, Says, "I have. The crystal is Highborne work, and the voice was bound to it soon after the Sundering." },
+    { Sar, Mir, 0, EMOTE_ONESHOT_EXCLAMATION, Says, "Then his invitation is ten thousand years old. Empires have turned to dust in less!" },
+    { Cae, Sar, 0, EMOTE_ONESHOT_NO, Says, "His city endures. It lies in Feralas, and the orcs call it Dire Maul. They took the work of the Highborne for a fighting pit." },
+    { Bal, Cae, 0, EMOTE_ONESHOT_TALK, Says, "Ogres hold the northern quarter. Beyond the western gate the lamps still burn, and no ogre will set foot there." },
+    { Cys, Bal, 9000, EMOTE_ONESHOT_TALK, Says, "Lamps of that kind feed on magic. Something has sustained them for ten thousand years." },
+    { Bra, Cys, 0, EMOTE_ONESHOT_LAUGH, Says, "You would chase an echo while Felwood overflows with power? Debate as long as you like. I intend to take it!" },
     { Nobody, Nobody, 7000, 0, Does, nullptr, BraelynLeaves },
-    { Val, Amb, 3000, EMOTE_ONESHOT_QUESTION, Says, "Shall I bring her back?" },
-    { Amb, Val, 0, EMOTE_ONESHOT_NO, Says, "Let her go. We have no time for her." },
-    { Vae, Amb, 0, EMOTE_ONESHOT_TALK, Says, "Prince Kael'thas must hear of this at once." },
-    { Amb, Vae, 0, EMOTE_ONESHOT_TALK, Says, "He will, as soon as I know whether it's true." },
-    { Vae, Amb, 0, EMOTE_ONESHOT_BOW, Says, "Of course, Ambassador. I can wait." },
-    { Amb, Cae, 0, EMOTE_ONESHOT_POINT, Says, "Caelynn, you will lead. Take Cyssa with you, and Nemeth to scout the way. If the tauren ask, you're studying old stones." },
-    { Mir, Amb, 0, EMOTE_ONESHOT_BEG, Says, "Send me as well!" },
-    { Amb, Mir, 0, EMOTE_ONESHOT_NO, Says, "You want it to be true, Mirveda. I need someone there who can doubt it." },
-    { Cae, Amb, 0, EMOTE_ONESHOT_BOW, Says, "You'll have your answer, Ambassador." },
-    { Amb, Nobody, 0, EMOTE_ONESHOT_TALK, Says, "There are children in Silvermoon who cry through every night. We do this for them. For Quel'Thalas! For Kael'thas Sunstrider!" },
+    { Val, Amb, 3000, EMOTE_ONESHOT_QUESTION, Says, "She knows too much, Ambassador. Shall I bring her back?" },
+    { Amb, Val, 0, EMOTE_ONESHOT_NO, Says, "Let her go. Quel'Thalas has no use for ambition without discipline." },
+    { Vae, Amb, 0, EMOTE_ONESHOT_TALK, Says, "Prince Kael'thas must be informed at once." },
+    { Amb, Vae, 0, EMOTE_ONESHOT_TALK, Says, "His Highness deserves certainty, Magister. He shall have it from me." },
+    { Vae, Amb, 0, EMOTE_ONESHOT_BOW, Says, "A wise precaution, Ambassador." },
+    { Amb, Cae, 0, EMOTE_ONESHOT_POINT, Says, "Magistrix Caelynn, the expedition is yours. Cyssa will guard it, and Nemeth will find you a way in. To the tauren, you are scholars cataloguing old stones." },
+    { Mir, Amb, 0, EMOTE_ONESHOT_BEG, Says, "I have studied this hunger for years, Ambassador. My place is in that city!" },
+    { Amb, Mir, 0, EMOTE_ONESHOT_NO, Says, "You have staked your life's work on a cure, Mirveda. I require a judge who has not." },
+    { Cae, Amb, 0, EMOTE_ONESHOT_BOW, Says, "You will have the truth, Ambassador, whatever it may be." },
+    { Amb, Nobody, 0, EMOTE_ONESHOT_TALK, Says, "We have outlived the Sundering, our exile and the Scourge. We shall outlive this hunger as well. For Quel'Thalas! For Kael'thas Sunstrider!" },
     { Nobody, Nobody, 7500, 0, Does, nullptr, AllSalute },
     { Nobody, Nobody, 4500, 0, Does, nullptr, TwoLeave<Pyr, Pyr> }, { Nobody, Nobody, 1500, 0, Does, nullptr, TwoLeave<Sar, Bal> }, { Nobody, Nobody, 1500, 0, Does, nullptr, TwoLeave<Cae, Cys> }, { Nobody, Nobody, 1500, 0, Does, nullptr, TwoLeave<Nem, Vae> }, { Nobody, Nobody, 1500, 0, Does, nullptr, TwoLeave<Mir, Val> },
     { Nobody, Nobody, 3500, 0, Does, nullptr } };
@@ -116,36 +122,36 @@ void AmbTurnsAway(Player* p, State& s) { if (Creature* c = Find(p, s.cast[Amb]))
 void CaelynnLeaves(Player* p, State& s) { Leave(p, s, Cae); }
 constexpr Line Council2[] = {
     { Nobody, Nobody, 3000, 0, Does, nullptr, PutLight },
-    { Amb, Cae, 2000, EMOTE_ONESHOT_QUESTION, Says, "You've been inside, Caelynn. What did you find?" },
-    { Cae, Amb, 0, EMOTE_ONESHOT_TALK, Says, "Ghosts, Ambassador. The whole city is dead." },
+    { Amb, Cae, 2000, EMOTE_ONESHOT_QUESTION, Says, "Magistrix Caelynn, you have seen the city of the prince. What is your report?" },
+    { Cae, Amb, 0, EMOTE_ONESHOT_TALK, Says, "Eldre'Thalas is dead, Ambassador. We found nothing there but ghosts." },
     { Sar, Cae, 0, EMOTE_ONESHOT_EXCLAMATION, Says, "All of them? But the lamps were burning!" },
-    { Cae, Sar, 0, EMOTE_ONESHOT_NO, Says, "There was nobody left to put them out." },
-    { Mir, Cae, 0, EMOTE_ONESHOT_QUESTION, Says, "And the prince? He said that nobody was hungry." },
-    { Cae, Nobody, 4500, EMOTE_ONESHOT_TALK, Says, "He was the last of them. He had lost his mind." },
-    { Mir, Cae, 5000, EMOTE_ONESHOT_TALK, Says, "So there was no cure." },
-    { Cae, Mir, 4500, EMOTE_ONESHOT_NO, Says, "No. There was no cure." },
-    { Pyr, Cae, 5000, EMOTE_ONESHOT_QUESTION, Says, "What did he live on, all that time?" },
+    { Cae, Sar, 0, EMOTE_ONESHOT_NO, Says, "Nobody was left to put them out." },
+    { Mir, Cae, 0, EMOTE_ONESHOT_QUESTION, Says, "And the cure? The prince declared that nobody in his city was hungry." },
+    { Cae, Nobody, 4500, EMOTE_ONESHOT_TALK, Says, "He was the last of them, and he had lost his mind." },
+    { Mir, Cae, 5000, EMOTE_ONESHOT_TALK, Says, "Then there was no cure." },
+    { Cae, Mir, 4500, EMOTE_ONESHOT_NO, Says, "No. There was none." },
+    { Pyr, Cae, 5000, EMOTE_ONESHOT_QUESTION, Says, "What sustained him for ten thousand years, Magistrix?" },
     { Cae, Pyr, 5000, EMOTE_ONESHOT_TALK, Says, "Something that is dead now." },
     { Pyr, Nobody, 4000, EMOTE_ONESHOT_YES, Says, "Good." },
-    { Amb, Cys, 4000, EMOTE_ONESHOT_QUESTION, Says, "Champion, is that how it was?" },
-    { Cys, Amb, 0, EMOTE_ONESHOT_SALUTE, Says, "Yes, Ambassador." },
+    { Amb, Cys, 4000, EMOTE_ONESHOT_QUESTION, Says, "Champion Cyssa, do you confirm this?" },
+    { Cys, Amb, 0, EMOTE_ONESHOT_SALUTE, Says, "I do, Ambassador." },
     { Amb, Nem, 0, EMOTE_ONESHOT_QUESTION, Says, "Nemeth?" },
     { Nem, Amb, 3500, EMOTE_ONESHOT_YES, Says, "We came too late for all of them." },
-    { Amb, Him, 0, EMOTE_ONESHOT_QUESTION, Says, "And you, $N? You brought us his voice. Is there anything you want to add?" },
+    { Amb, Him, 0, EMOTE_ONESHOT_QUESTION, Says, "And you, $N? You brought us his voice. Do you have anything to add?" },
     { Cae, Him, 5000, 0, Does, "Caelynn lays a hand on her sleeve. All of them are looking at you.", AllLookAtHim },
     { Nobody, Nobody, 4500, 0, Does, nullptr, HeShakesHisHead },
-    { Vae, Amb, 3500, EMOTE_ONESHOT_TALK, Says, "Don't lose heart, my friends. Prince Kael'thas has found a way of his own. He hasn't forgotten us." },
-    { Mir, Cae, 0, EMOTE_ONESHOT_BOW, Says, "Thank you for telling me the truth. Most people would have tried to spare me." },
-    { Cae, Nobody, 0, 0, Does, "Caelynn doesn't answer." },
-    { Val, Mir, 4000, EMOTE_ONESHOT_TALK, Says, "Come on. Let's go home. I still have a bag full of seeds." },
-    { Amb, Nobody, 0, EMOTE_ONESHOT_TALK, Says, "Then we go back to work. For Quel'Thalas! For Kael'thas Sunstrider!" },
+    { Vae, Amb, 3500, EMOTE_ONESHOT_TALK, Says, "Do not despair, my friends. Prince Kael'thas is forging a path of his own in Outland, and he has forgotten none of us." },
+    { Mir, Cae, 0, EMOTE_ONESHOT_BOW, Says, "You have told me the truth, Magistrix, and I am grateful for it. Most would have tried to spare me." },
+    { Cae, Nobody, 0, 0, Does, "Caelynn does not answer." },
+    { Val, Mir, 4000, EMOTE_ONESHOT_TALK, Says, "Come, Mirveda. We are going home. I have a bag full of seeds, and you have a great deal of dead soil." },
+    { Amb, Nobody, 0, EMOTE_ONESHOT_TALK, Says, "Then we return to our posts, as we always have. For Quel'Thalas! For Kael'thas Sunstrider!" },
     { Nobody, Nobody, 5000, 0, Does, nullptr, AllSalute },
     { Nobody, Nobody, 4500, 0, Does, nullptr, TwoLeave<Pyr, Vae> }, { Nobody, Nobody, 1500, 0, Does, nullptr, TwoLeave<Sar, Bal> }, { Nobody, Nobody, 1500, 0, Does, nullptr, TwoLeave<Cys, Nem> }, { Nobody, Nobody, 2000, 0, Does, nullptr, TwoLeave<Mir, Val> },
     { Nobody, Nobody, 2000, 0, Does, nullptr, AmbTurnsAway },
     { Cae, Nobody, 1500, 0, Does, "Caelynn takes a folded page out of her sleeve. She holds it over the light for a moment, and puts it away again." },
     { Nobody, Nobody, 7500, 0, Does, nullptr, CaelynnLeaves },
     { Nobody, Nobody, 2500, 0, Does, nullptr } };
-constexpr char const* Mumbles[] = { "Eleven. Eleven. Ten. Eleven.", "One every evening. At sunset. Never before.", "I am very good at counting.", "No. No, that isn't right. Again." };
+constexpr char const* Mumbles[] = { "Eleven. Eleven. Ten. Eleven.", "One each evening. At sunset. Never before.", "My discipline is excellent. Excellent.", "No. No, that is incorrect. Again." };
 
 template <std::size_t N> bool Begin(State& s, Line const (&l)[N], void (*after)(Player*, State&) = nullptr)
 {
@@ -262,8 +268,7 @@ uint32 Which(State const& s) { return s.second ? SecondCouncil : TheCouncil; }
 void Return(Player* p, State& s, bool heard)
 {
     for (uint32 i = SlotSeats; i < SlotCount; ++i) Remove(p, s.cast[i]);
-    if (s.light && p->IsInWorld()) if (GameObject* g = ObjectAccessor::GetGameObject(*p, s.light)) g->Delete();
-    s.light.Clear(); s.council = false; s.scene = nullptr; s.after = nullptr;
+    TakeLight(p, s); s.council = false; s.scene = nullptr; s.after = nullptr;
     p->SetPhaseMask(s.outside, true); Remember(p, KeptDream, 0);
     if (heard && Open(p, Which(s))) p->KilledMonsterCredit(s.second ? CreditSecond : CreditCouncil);
 }
@@ -334,7 +339,7 @@ public:
     {
         // he left the game in the middle of the council, or of the memory: back to where he came from
         uint32 const k = p->GetTeamId(true) == TEAM_HORDE ? Remembered(p, KeptDream) : 0;
-        if (!k) return;
+        if (!k || k == 3) return;      // 3: the feast in Dire Maul (cots_eldrethalas.cpp)
         p->m_Events.AddEventAtOffset([p, k]
         {
             Remember(p, KeptDream, 0);

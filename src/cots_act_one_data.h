@@ -8,87 +8,88 @@ enum Who : uint32 { Mir, Val, Lor, Syl, Thr };
 struct Line { Who who; uint32 wait, emote; bool action; char const* text; };
 constexpr bool Does = true, Says = false;
 
-constexpr Line OnTheRoad[] = { { Mir, 0, 0, Says, "The grass is two shades greener on this side! I ought to take a sample. No, keep walking!" } };
-constexpr Line InAFight[] = { { Mir, 0, EMOTE_ONESHOT_EXCLAMATION, Says, "The satchel! Mind the satchel!" } };
-constexpr Line OnTheBridge[] = { { Mir, 1500, 0, Says, "How narrow it seems from here." } };
+constexpr Line OnTheRoad[] = { { Mir, 0, 0, Says, "The grass is two shades greener on this side. Remarkable! Keep walking, I shall remember it." } };
+constexpr Line InAFight[] = { { Mir, 0, EMOTE_ONESHOT_EXCLAMATION, Says, "The satchel! Guard the satchel!" } };
+constexpr Line OnTheBridge[] = { { Mir, 1500, 0, Says, "So this is the border between the living and the dead. I had expected something more impressive." } };
 constexpr Line AfterSoil[] = {
-    { Val, 2000, EMOTE_ONESHOT_QUESTION, Says, "You crossed half the Ghostlands for a jar of dirt?" },
-    { Mir, 4000, EMOTE_ONESHOT_TALK, Says, "You crossed the other half for vengeance. We'll see which of the two keeps better." },
-    { Val, 5500, 0, Does, "Valanna looks at her for a moment. Then she moves her cloak aside, to make room by the fire." },
-    { Val, 4000, EMOTE_ONESHOT_TALK, Says, "There is stew. It's terrible." },
-    { Mir, 3500, EMOTE_ONESHOT_TALK, Says, "So are your manners. Pass me a bowl." } };
+    { Val, 2000, EMOTE_ONESHOT_QUESTION, Says, "A scholar, alone, in the middle of a war. What could be worth that risk?" },
+    { Mir, 4500, EMOTE_ONESHOT_TALK, Says, "The land itself, ranger. You defend it. I intend to restore it." },
+    { Val, 5500, 0, Does, "Valanna studies the jars for a moment. Then she moves her cloak aside and makes room by the fire." },
+    { Val, 5500, EMOTE_ONESHOT_TALK, Says, "The academy has greater names than yours. Where are they?" },
+    { Mir, 3750, EMOTE_ONESHOT_TALK, Says, "In Silvermoon, debating whether it can be done." } };
 constexpr Line CountingSentries[] = {
-    { Mir, 500, EMOTE_ONESHOT_POINT, Says, "Eleven on the left terrace." },
-    { Val, 3500, 0, Says, "Twelve. One of them is standing behind the brazier." } };
+    { Mir, 500, EMOTE_ONESHOT_POINT, Says, "Eleven sentries on the left terrace." },
+    { Val, 3500, 0, Says, "Twelve. One is standing behind the brazier. Look again, scholar." } };
 constexpr Line FirstNecromancer[] = {
-    { Mir, 1000, 0, Says, "That one was alive. I hadn't... I'd prepared myself for the other kind." },
-    { Val, 5000, 0, Says, "Good. Nobody ought to be prepared for it." } };
-constexpr Line OnTheStairs[] = { { Mir, 500, 0, Says, "The wards on these stairs are exquisite. How I hate that he's good at it!" } };
+    { Mir, 1000, 0, Says, "That one was alive. A living man, and he served them by choice." },
+    { Val, 5000, 0, Says, "He made his choice, and we have answered it. Keep moving." } };
+constexpr Line OnTheStairs[] = { { Mir, 500, 0, Says, "The wards on these stairs are exquisite. What a waste of a brilliant mind!" } };
 constexpr Line BeforeLorthemar[] = {
-    { Lor, 1500, EMOTE_ONESHOT_QUESTION, Says, "Which of you held command?" },
-    { Val, 3500, EMOTE_ONESHOT_TALK, Says, "Nobody, my lord. I think that's why it worked." },
+    { Lor, 1500, EMOTE_ONESHOT_QUESTION, Says, "Which of you held the command?" },
+    { Val, 3500, EMOTE_ONESHOT_TALK, Says, "Nobody, my lord. We required no officer." },
     { Lor, 3500, 0, Does, "The guards stare straight ahead." },
-    { Lor, 3500, EMOTE_ONESHOT_TALK, Says, "I'll remember that the next time I appoint someone." } };
+    { Lor, 3500, EMOTE_ONESHOT_TALK, Says, "I shall remember that when I next appoint one." } };
 constexpr Line BeforeSylvanas[] = {
     { Syl, 1500, EMOTE_ONESHOT_QUESTION, Says, "That grip on the bow. Who taught you?" },
-    { Val, 3500, EMOTE_ONESHOT_TALK, Says, "Captain Helios, my lady. He had it from you." },
+    { Val, 3500, EMOTE_ONESHOT_TALK, Says, "Captain Helios, my lady. He learned it from you." },
     { Syl, 3500, 0, Does, "Sylvanas is the first to look away." } };
 constexpr Line BeforeThrall[] = {
     { Thr, 1500, EMOTE_ONESHOT_QUESTION, Says, "And your companions? Are they soldiers as well?" },
-    { Val, 4000, EMOTE_ONESHOT_TALK, Says, "A ranger, Warchief." },
-    { Mir, 3000, EMOTE_ONESHOT_TALK, Says, "A scholar. My subject is... soil." },
-    { Thr, 4000, EMOTE_ONESHOT_TALK, Says, "Then Durotar should interest you. Hardly anything grows here. My people call it home regardless." },
-    { Mir, 6000, 0, Does, "Mirveda opens her mouth to reply, and finds that she has nothing prepared." } };
+    { Val, 4000, EMOTE_ONESHOT_TALK, Says, "A ranger of the Farstriders, Warchief." },
+    { Mir, 3000, EMOTE_ONESHOT_TALK, Says, "A scholar. I study dead soil, and how it may be restored." },
+    { Thr, 4000, EMOTE_ONESHOT_TALK, Says, "Then Durotar should interest you. Hardly anything grows here, and my people call it home." },
+    { Mir, 6000, 0, Does, "Mirveda bows. For once, she has no correction to offer." } };
 
 constexpr char const* Names[] = { "Elithas.", "Morwenna.", "Jastor.", "Jastor's brother, Belorin.", "Sariel." };
 constexpr char const* TravelerLines[] = {
     "Savages? My dear $c, that was an observation!",
-    "Do you know who my uncle is? No? Then you're the first person tonight who hasn't asked me to stop talking about him.",
-    "The ale is an outrage! I've had nine of them, just to be certain." };
+    "Do you know who my uncle is? Very well, I am leaving. He shall hear of this!",
+    "The ale is an outrage! I have had nine of them, and not one was fit to drink." };
 
 // Overheard. Everyone here is Blizzard's and stands where he always stands; the number is his spawn.
 struct Heard { uint32 spawn, wait, emote; bool action; char const* text; };
 // need: only after this quest. until: only before that one. range: how near the first speaker has to be.
 struct Talk { uint32 map, need, until; std::vector<Heard> lines; float range = 16.0f; };
 inline std::vector<Talk> const Talks = {
-    { 530, 0, 0, { { 55353, 0, EMOTE_ONESHOT_TALK, Says, "Every evening little Aelia sets a candle on the steps of the inn, so that the prince can find his way home." },
-                   { 57027, 6000, EMOTE_ONESHOT_TALK, Says, "She asked me whether there are stars in Outland." },
-                   { 55353, 4500, EMOTE_ONESHOT_QUESTION, Says, "And what did you tell her?" },
-                   { 57027, 3500, EMOTE_ONESHOT_TALK, Says, "That His Highness would never stay in a place without them." } } },
+    { 530, 0, 0, { { 55353, 0, EMOTE_ONESHOT_TALK, Says, "The hunger wakes little Aelia every night. The healers have nothing left to try." },
+                   { 57027, 5000, EMOTE_ONESHOT_TALK, Says, "Our prince will return from Outland with a cure. He has given his word." },
+                   { 55353, 4500, EMOTE_ONESHOT_TALK, Says, "She sets a candle on the steps of the inn for him each evening." },
+                   { 57027, 4000, EMOTE_ONESHOT_YES, Says, "Then he will have no trouble finding the way." } } },
     { 530, 0, LeavingTheSanctum, { { MirvedaSpawn, 0, 0, Says, "Twenty-eight. Twenty-nine. Thirty." },
-                   { MirvedaSpawn, 3500, 0, Does, "The root in her hand crumbles." },
-                   { MirvedaSpawn, 3000, 0, Says, "Thirty." } } },
-    { 530, 0, 0, { { 81999, 0, EMOTE_ONESHOT_TALK, Says, "Thirty paces! And not one arrow in the center." },
-                   { 82007, 4000, EMOTE_ONESHOT_QUESTION, Says, "The target was standing still, wasn't it?" },
-                   { 81999, 4000, EMOTE_ONESHOT_TALK, Says, "Your bow pulls to the left." },
-                   { 82007, 3500, EMOTE_ONESHOT_TALK, Says, "All of them do, in your hands." } } },
-    { 530, NamesOfTheDead, TraitorsTower, { { 82000, 0, EMOTE_ONESHOT_QUESTION, Says, "Valanna buried all five by name?" },
-                   { 81911, 4000, EMOTE_ONESHOT_TALK, Says, "All five. The lieutenant has asked twice whether his own name was among them." },
-                   { 82000, 5000, EMOTE_ONESHOT_LAUGH, Does, "Solanna laughs, and then stops." } } },
-    { 530, TraitorsTower, 0, { { 82000, 0, EMOTE_ONESHOT_TALK, Says, "Dar'Khan is dead." },
-                   { 81911, 3000, 0, Says, "I know." },
-                   { 82000, 4000, 0, Says, "I thought I'd sleep better." },
-                   { 81911, 4000, 0, Says, "Give it a night." } } },
-    { 530, 0, 0, { { 81735, 0, EMOTE_ONESHOT_QUESTION, Says, "Why do you people plant flowers in front of a barracks?" },
-                   { 81736, 4500, EMOTE_ONESHOT_QUESTION, Says, "Why don't you?" },
-                   { 81735, 3500, 0, Does, "High Executor Mavren considers it." } } },
-    { 530, 0, 0, { { 81736, 0, EMOTE_ONESHOT_TALK, Says, "You haven't blinked since noon." },
-                   { 81734, 3500, EMOTE_ONESHOT_QUESTION, Says, "Should I?" },
+                   { MirvedaSpawn, 3000, 0, Does, "The seedling in her hand crumbles." },
+                   { MirvedaSpawn, 3000, EMOTE_ONESHOT_NO, Says, "Thirty heartbeats. Always thirty." } } },
+    { 530, 0, 0, { { 81999, 0, EMOTE_ONESHOT_EXCLAMATION, Says, "Thirty paces, and not a single arrow in the center. Disgraceful!" },
+                   { 82007, 4000, EMOTE_ONESHOT_NO, Says, "This bow pulls to the left." },
+                   { 81999, 3000, EMOTE_ONESHOT_TALK, Says, "Every bow pulls to the left in the hands of an amateur. Again!" },
+                   { 82007, 4000, EMOTE_ONESHOT_SALUTE, Says, "Ten more arrows, then." } } },
+    { 530, NamesOfTheDead, TraitorsTower, { { 82000, 0, EMOTE_ONESHOT_QUESTION, Says, "Valanna buried all five of them by name?" },
+                   { 81911, 3000, EMOTE_ONESHOT_YES, Says, "All five, within sight of the trolls. The lieutenant could not name a single one of them." },
+                   { 82000, 5500, EMOTE_ONESHOT_TALK, Says, "Then we know which of the two deserves the command." } } },
+    { 530, TraitorsTower, 0, { { 82000, 0, EMOTE_ONESHOT_TALK, Says, "Dar'Khan is dead. Three people did what our entire army could not." },
+                   { 81911, 4500, EMOTE_ONESHOT_TALK, Says, "Three capable people. The army had a hundred officers." },
+                   { 82000, 4000, EMOTE_ONESHOT_LAUGH, Says, "Silvermoon will call it a miracle." },
+                   { 81911, 3000, EMOTE_ONESHOT_TALK, Says, "Silvermoon always does when somebody competent is put in charge." } } },
+    { 530, 0, 0, { { 81735, 0, EMOTE_ONESHOT_QUESTION, Says, "Why do your people plant flowers in front of a barracks?" },
+                   { 81736, 4000, EMOTE_ONESHOT_QUESTION, Says, "To remind the soldiers what they defend. What do yours plant?" },
+                   { 81735, 4000, EMOTE_ONESHOT_TALK, Says, "Our enemies." } } },
+    { 530, 0, 0, { { 81736, 0, EMOTE_ONESHOT_TALK, Says, "You have not blinked since noon. It unsettles my visitors." },
+                   { 81734, 4000, EMOTE_ONESHOT_QUESTION, Says, "Should I?" },
                    { 81736, 3000, EMOTE_ONESHOT_TALK, Says, "It would be a courtesy." },
-                   { 81734, 3500, 0, Does, "Dame Auriferous blinks, one eye after the other." } } },
-    { 530, 0, TraitorsTower, { { 81716, 0, 0, Does, "Magister Darenis looks at his hands, and folds them behind his back." },
-                   { 81716, 3000, 0, Says, "It's only the cold." } } },
-    { 1, 0, 0, {   { 3371, 0, EMOTE_ONESHOT_TALK, Says, "Another new robe! That elf wears a different one every day." },
-                   { 6555, 4500, EMOTE_ONESHOT_QUESTION, Says, "How many has she got?" },
-                   { 3371, 3000, EMOTE_ONESHOT_TALK, Says, "The others say thirty. I've got ten silver on forty." },
-                   { 6555, 3500, EMOTE_ONESHOT_EXCLAMATION, Says, "Bah! Put me down for fifty." } } },
+                   { 81734, 3000, 0, Does, "Dame Auriferous blinks, one eye after the other." } } },
+    { 530, 0, TraitorsTower, { { 81716, 0, 0, Does, "Magister Darenis looks at his trembling hands, and folds them behind his back." },
+                   { 81716, 5000, EMOTE_ONESHOT_TALK, Says, "A draft. Nothing more." } } },
+    { 1, 0, 0, { { 3371, 0, EMOTE_ONESHOT_TALK, Says, "That elf ambassador's been in with the Warchief since sunup." },
+                   { 6555, 4000, EMOTE_ONESHOT_QUESTION, Says, "What does she want?" },
+                   { 3371, 3000, EMOTE_ONESHOT_NO, Says, "Don't know. She smiled at me when she came out. I checked my purse." },
+                   { 6555, 4500, EMOTE_ONESHOT_LAUGH, Says, "Hah! Smart." } } },
     { 1, HighestEsteem, 0, { { 11793, 0, EMOTE_ONESHOT_EXCLAMATION, Says, "That elf called our ale an outrage!" },
-                   { 6566, 3500, EMOTE_ONESHOT_TALK, Says, "He drank nine of them." },
-                   { 11793, 3000, EMOTE_ONESHOT_TALK, Says, "Ten. And he paid for mine!" },
-                   { 6566, 3000, EMOTE_ONESHOT_LAUGH, Says, "Hah! Good elf." } } },
-    { 0, 0, 0, {   { 17646, 0, EMOTE_ONESHOT_TALK, Says, "The advisor asked me how I was." },
-                   { 17622, 3500, EMOTE_ONESHOT_QUESTION, Says, "What did you say?" },
-                   { 17646, 3000, EMOTE_ONESHOT_TALK, Says, "Dead. He apologized." } } },
+                   { 6566, 3000, EMOTE_ONESHOT_TALK, Says, "He drank nine of them." },
+                   { 11793, 3000, EMOTE_ONESHOT_TALK, Says, "Ten. Then he paid for the whole table!" },
+                   { 6566, 3000, EMOTE_ONESHOT_LAUGH, Says, "Hah! He can insult it again tomorrow." } } },
+    { 0, 0, 0, { { 17646, 0, EMOTE_ONESHOT_TALK, Says, "The advisor inquired after my health." },
+                   { 17622, 3000, EMOTE_ONESHOT_QUESTION, Says, "What did you say?" },
+                   { 17646, 3000, EMOTE_ONESHOT_TALK, Says, "Dead." },
+                   { 17622, 3000, EMOTE_ONESHOT_YES, Says, "An accurate report." } } },
     { 0, ServiceRepaid, 0, { { 17625, 0, EMOTE_ONESHOT_TALK, Says, "The advisor's friend fought well at the lake." },
                    { 17623, 4000, EMOTE_ONESHOT_TALK, Says, "Better than Harlan." },
                    { 17625, 3500, EMOTE_ONESHOT_TALK, Says, "Harlan is dead." },
@@ -98,22 +99,23 @@ inline std::vector<Talk> const Talks = {
                    { 32621, 4500, EMOTE_ONESHOT_EXCLAMATION, Says, "A bush? An orc doesn't hide from night elves!" },
                    { 32624, 4500, EMOTE_ONESHOT_TALK, Says, "That's what I told her. Next morning there were three arrows in the log I used to sit on." },
                    { 32621, 6000, EMOTE_ONESHOT_QUESTION, Says, "Hrm. Is there room in that bush?" } } },
-    { 1, 121148, 0, { { 32624, 0, EMOTE_ONESHOT_TALK, Says, "The magister asked about my boy today. Knew his name and everything!" },
-                   { 32621, 4500, EMOTE_ONESHOT_QUESTION, Says, "Bah! What does an elf care about your whelp?" },
-                   { 32624, 4500, EMOTE_ONESHOT_TALK, Says, "He sent him a knife. Good steel, too." },
-                   { 32621, 4000, EMOTE_ONESHOT_TALK, Says, "Strange elf. I like him." } } },
-    { 1, 121146, 0, { { 9700002, 0, 0, Says, "He asked about my jars. For an entire hour!" },
-                   { 9700001, 4000, EMOTE_ONESHOT_TALK, Says, "He asked about my bow." },
-                   { 9700002, 3000, 0, Says, "Did he listen?" },
-                   { 9700001, 3000, EMOTE_ONESHOT_TALK, Says, "To every word." },
-                   { 9700001, 3500, 0, Does, "They look across at Vaelorin, who is bending over one of the beds." },
-                   { 9700001, 4500, EMOTE_ONESHOT_TALK, Says, "Silvermoon ought to send us more like him." } } },
+    { 1, 121148, 0, { { 32624, 0, EMOTE_ONESHOT_TALK, Says, "That magister knows the name of every grunt in this post." },
+                   { 32621, 4000, EMOTE_ONESHOT_QUESTION, Says, "Hrm. Why would an elf want to know that?" },
+                   { 32624, 3000, EMOTE_ONESHOT_TALK, Says, "Says he likes to know who he's fighting beside." },
+                   { 32621, 3500, EMOTE_ONESHOT_LAUGH, Says, "Hah! Good answer. I like him." } } },
+    { 1, 121146, 0, { { 9700002, 0, EMOTE_ONESHOT_EXCLAMATION, Says, "Magister Vaelorin has examined my work, and he grasped it at once!" },
+                   { 9700001, 4500, EMOTE_ONESHOT_TALK, Says, "He asked about my campaign in the Ghostlands. His questions were better than those of any general." },
+                   { 9700002, 5500, EMOTE_ONESHOT_YES, Says, "A rare mind." },
+                   { 9700001, 3000, 0, Does, "They look across at Vaelorin, who is bending over one of the beds." },
+                   { 9700001, 4500, EMOTE_ONESHOT_TALK, Says, "Silvermoon should send us more men of his quality." } } },
     { 1, 0, 0, { { 29223, 0, EMOTE_ONESHOT_TALK, Says, "The fire elf was talking in her sleep again." },
                    { 29224, 4000, EMOTE_ONESHOT_QUESTION, Says, "So? My brother talks in his sleep." },
                    { 29223, 4000, EMOTE_ONESHOT_QUESTION, Says, "Does anyone answer him?" },
                    { 29224, 4000, EMOTE_ONESHOT_EXCLAMATION, Says, "Spirits! You take the watch by her tent. I'm not going near it." } } },
-    { 1, 9434, 0, { { 21477, 0, EMOTE_ONESHOT_TALK, Says, "She left all her glass behind." },
-                   { 21467, 4500, EMOTE_ONESHOT_TALK, Says, "She always told me good morning. In our language. She was the only one who bothered to get it right." } } },
+    { 1, 9434, 0, { { 21477, 0, EMOTE_ONESHOT_TALK, Says, "The elf woman left all her glass behind." },
+                   { 21467, 3000, EMOTE_ONESHOT_TALK, Says, "She has gone north, into the snow. She said that she was close to proving something." },
+                   { 21477, 5000, EMOTE_ONESHOT_QUESTION, Says, "What was it?" },
+                   { 21467, 3000, EMOTE_ONESHOT_NO, Says, "How little she needs." } } },
     { 0, 0, 0, { { 15526, 0, EMOTE_ONESHOT_TALK, Says, "The lady advisor laughs at my jokes." },
                    { 15525, 4000, EMOTE_ONESHOT_TALK, Says, "You don't make jokes." },
                    { 15526, 3500, 0, Says, "I know." } }, 30.0f },
@@ -131,28 +133,28 @@ inline std::vector<Talk> const Talks = {
                    { 6864, 4500, EMOTE_ONESHOT_TALK, Says, "Hrm. Don't tell him that." } } },
     { 0, 121038, 0, { { 6866, 0, EMOTE_ONESHOT_EXCLAMATION, Says, "Did you see it? The ruffled elf came out of the gorge with a peon on his back!" },
                    { 6864, 5000, EMOTE_ONESHOT_EXCLAMATION, Says, "That one? He can't carry his own trunks!" },
-                   { 6866, 4500, EMOTE_ONESHOT_TALK, Says, "He had oil and blood on him up to the elbows. Complained the whole way." },
-                   { 6864, 5000, EMOTE_ONESHOT_LAUGH, Says, "Hah! Somebody get that elf a drink!" } } },
+                   { 6866, 3000, EMOTE_ONESHOT_TALK, Says, "Blood and oil on him up to the elbows. Cursed the foreman the whole way." },
+                   { 6864, 4500, EMOTE_ONESHOT_LAUGH, Says, "Hah! Somebody get that elf a drink!" } } },
     { 0, 0, 121044, { { 33814, 0, EMOTE_ONESHOT_TALK, Says, "That elf woman was humming all night again." },
                    { 33815, 4000, EMOTE_ONESHOT_QUESTION, Says, "So what? My mate hums." },
                    { 33814, 3500, EMOTE_ONESHOT_QUESTION, Says, "To a jar of eyes?" },
                    { 33815, 4500, 0, Says, "...No." } } },
-    { 0, 121044, 0, { { 33814, 0, EMOTE_ONESHOT_TALK, Says, "The elf gave me a biscuit." },
-                   { 33815, 3000, EMOTE_ONESHOT_EXCLAMATION, Says, "Don't eat that!" },
-                   { 33814, 3000, EMOTE_ONESHOT_QUESTION, Says, "Do I look like a fool? I threw it to a crocolisk." },
-                   { 33815, 4000, EMOTE_ONESHOT_QUESTION, Says, "And?" },
-                   { 33814, 3500, EMOTE_ONESHOT_TALK, Says, "It's still floating." } } },
+    { 0, 121044, 0, { { 33814, 0, EMOTE_ONESHOT_TALK, Says, "That elf woman offered me a drink. A violet one." },
+                   { 33815, 3500, EMOTE_ONESHOT_QUESTION, Says, "Did you take it?" },
+                   { 33814, 3000, EMOTE_ONESHOT_NO, Says, "I'm still standing, aren't I?" },
+                   { 33815, 3000, EMOTE_ONESHOT_LAUGH, Says, "Hah! Smartest thing you ever did." } } },
     // Blackrock
-    { 0, 121113, 0, { { 4569, 0, EMOTE_ONESHOT_TALK, Says, "The old elf gave me a book. For free!" },
-                   { 4594, 4000, EMOTE_ONESHOT_QUESTION, Says, "What's in it?" },
-                   { 4569, 3000, EMOTE_ONESHOT_TALK, Says, "No idea. He's been explaining the first page to me for three hours." },
-                   { 4594, 5000, EMOTE_ONESHOT_QUESTION, Says, "Why didn't you leave?" },
-                   { 4569, 3500, EMOTE_ONESHOT_TALK, Says, "He looked so happy." } } },
-    { 530, 121121, 0, { { 55353, 0, EMOTE_ONESHOT_EXCLAMATION, Says, "Little Aelia slept until noon today!" },
-                   { 57027, 4000, EMOTE_ONESHOT_QUESTION, Says, "Aelia? She's never slept through a night in her life." },
-                   { 55353, 5000, EMOTE_ONESHOT_TALK, Says, "A healer gave her a book to read. Nobody knows where it came from." },
-                   { 57027, 5500, EMOTE_ONESHOT_QUESTION, Says, "And how is she?" },
-                   { 55353, 3500, EMOTE_ONESHOT_LAUGH, Says, "Hungry! She's eaten a whole loaf of bread!" } } } };
+    { 0, 121113, 0, { { 4569, 0, EMOTE_ONESHOT_TALK, Says, "The elf scholar called me an illiterate brute." },
+                   { 4594, 3500, EMOTE_ONESHOT_QUESTION, Says, "What did you say?" },
+                   { 4569, 3000, EMOTE_ONESHOT_QUESTION, Says, "Asked him what illiterate means." },
+                   { 4594, 3000, EMOTE_ONESHOT_LAUGH, Says, "Hah! And?" },
+                   { 4569, 3000, EMOTE_ONESHOT_TALK, Says, "He's been explaining it for three hours." } } },
+    { 530, 121121, 0, { { 55353, 0, EMOTE_ONESHOT_EXCLAMATION, Says, "Little Aelia slept through the entire night! The healers are at a loss." },
+                   { 57027, 4500, EMOTE_ONESHOT_QUESTION, Says, "Aelia? The hunger has woken her every night since the Sunwell fell." },
+                   { 55353, 4500, EMOTE_ONESHOT_TALK, Says, "Somebody sent a libram for her. She read it once, and the script vanished from the page." },
+                   { 57027, 5000, EMOTE_ONESHOT_QUESTION, Says, "No magister in this city could make such a thing. Who sent it?" },
+                   { 55353, 4000, EMOTE_ONESHOT_NO, Says, "The parcel bore no name." },
+                   { 55353, 3000, EMOTE_ONESHOT_LAUGH, Says, "She has asked for breakfast, and for nothing else!" } } } };
 constexpr uint32 Deathguards[] = { 17868, 17869 };
 
 // His ways (tab Movement of the table).

@@ -1,4 +1,4 @@
--- Children of the Sun (mod-children-of-the-sun) 2.0.0 - takes the module out of the world database
+-- Children of the Sun (mod-children-of-the-sun) - takes the module out of the world database
 -- Run it on the world database with the server stopped, after the module's folder is gone and the server is built again.
 -- mod-cornerstone and every other mod stay as they are. What characters have done stays too, for a later installation.
 
@@ -12,6 +12,7 @@ DELETE FROM `gameobject_loot_template` WHERE `Entry` BETWEEN 9700000 AND 9709999
 DELETE FROM `creature_template_model` WHERE `CreatureID` BETWEEN 9700000 AND 9709999;
 DELETE FROM `creature_equip_template` WHERE `CreatureID` BETWEEN 9700000 AND 9709999;
 DELETE FROM `creature_template` WHERE `entry` BETWEEN 9700000 AND 9709999;
+DELETE FROM `waypoint_data` WHERE `id` BETWEEN 97000000 AND 97099999;
 DELETE FROM `npc_text` WHERE `ID` BETWEEN 9700000 AND 9709999;
 DELETE FROM `gossip_menu` WHERE `MenuID` BETWEEN 9700000 AND 9709999;
 DELETE FROM `creature_queststarter` WHERE `quest` BETWEEN 121001 AND 121199;
@@ -24,9 +25,10 @@ DELETE FROM `quest_request_items` WHERE `ID` BETWEEN 121001 AND 121199;
 DELETE FROM `quest_template_addon` WHERE `ID` BETWEEN 121001 AND 121199;
 DELETE FROM `quest_template` WHERE `ID` BETWEEN 121001 AND 121199;
 DELETE FROM `conditions` WHERE `SourceTypeOrReferenceId`=19 AND `SourceEntry` BETWEEN 121001 AND 121199;
+DELETE FROM `conditions` WHERE `SourceTypeOrReferenceId`=19 AND `SourceEntry`=7461 AND `Comment` LIKE 'Children of the Sun%';
 -- Drops of the borrowed items: nothing in the original game drops them
-DELETE FROM `creature_loot_template` WHERE `Item` IN (1699,5438,22899,5401,7680,9443,4431,10650,11024,4839,9549,11198,11171,13159,20024,11609,2891,20432,20739,6498,14362,17224,22474,2793,22933,23026,22896,20416,20418,20419,20420,23443,23186,20433,6770,5389,6768,5400,19860,23990,18158,18122,20488,18439,16116,20782,21276);
--- Versions before 2.0.0 wrote into this table of mod-individual-progression
+DELETE FROM `creature_loot_template` WHERE `Item` IN (1699,5438,22899,5401,7680,9443,4431,10650,11024,4839,9549,11198,11171,13159,20024,11609,2891,20432,20739,6498,14362,17224,22474,2793,22933,23026,22896,20416,20418,20419,20420,23443,23186,20433,6770,5389,6768,5400,19860,23990,18158,4620,18122,20488,18439,16116,20782,21053,20783,24535,21276);
+-- Versions before the release wrote into this table of mod-individual-progression
 SET @t=(SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='custom_quest_xp');
 SET @s=IF(@t,'DELETE FROM `custom_quest_xp` WHERE `entry` BETWEEN 121001 AND 121199','DO 0');
 PREPARE s FROM @s;
@@ -75,11 +77,15 @@ UPDATE `item_template` SET `Flags`='16', `FlagsExtra`='8192', `BuyPrice`='70', `
 UPDATE `item_template` SET `Flags`='0', `name`='NPC Equip 19860', `Quality`='0', `ItemLevel`='0', `bonding`='0', `stackable`='1' WHERE `entry`=19860;
 UPDATE `item_template` SET `name`='NPC Equip 23990', `Quality`='0', `ItemLevel`='0', `bonding`='0', `stackable`='1' WHERE `entry`=23990;
 UPDATE `item_template` SET `Flags`='64', `maxcount`='1', `name`='Gold Moro''gai Gem', `Quality`='2', `stackable`='1' WHERE `entry`=18158;
+UPDATE `item_template` SET `Flags`='16', `BuyPrice`='5530', `SellPrice`='1382', `maxcount`='1', `description`='The worn note has something written on it in chalk...', `name`='Deprecated Scribbled Note', `bonding`='0', `stackable`='1' WHERE `entry`=4620;
 UPDATE `item_template` SET `BuyPrice`='14', `SellPrice`='2', `RequiredLevel`='1', `maxcount`='0', `spellid_1`='0', `spelltrigger_1`='0', `spellid_2`='0', `spelltrigger_2`='0', `stat_type1`='0', `stat_value1`='0', `stat_type2`='0', `stat_value2`='0', `stat_type3`='0', `stat_value3`='0', `description`='', `Quality`='0', `ItemLevel`='1', `bonding`='0', `name`='Monster - Staff, Ornate Jeweled Staff - Blue High Blue Glow', `dmg_min1`='1', `dmg_max1`='2', `delay`='2000', `MaxDurability`='20' WHERE `entry`=18122;
 UPDATE `item_template` SET `Flags`='33856', `BuyPrice`='0', `SellPrice`='0', `DisenchantID`='65', `spellid_1`='0', `spelltrigger_1`='0', `spellid_3`='21432', `spelltrigger_3`='1', `stat_type1`='0', `stat_value1`='0', `AllowableClass`='4', `description`='', `ItemLevel`='75', `name`='Rhok''delar, Longbow of the Ancient Keepers DEP', `dmg_min1`='89', `dmg_max1`='166', `delay`='2900' WHERE `entry`=20488;
 UPDATE `item_template` SET `BuyPrice`='0', `SellPrice`='0', `RequiredLevel`='0', `maxcount`='0', `fire_res`='0', `armor`='0', `stat_type1`='0', `stat_value1`='0', `stat_type2`='0', `stat_value2`='0', `description`='', `Quality`='0', `ItemLevel`='0', `bonding`='0', `delay`='1000', `name`='NPC Equip 18439' WHERE `entry`=18439;
 UPDATE `item_template` SET `BuyPrice`='11095', `SellPrice`='2219', `RequiredLevel`='30', `maxcount`='0', `fire_res`='0', `armor`='23', `stat_type1`='0', `stat_value1`='0', `stat_type2`='0', `stat_value2`='0', `stat_type3`='0', `stat_value3`='0', `description`='', `Quality`='2', `ItemLevel`='35', `bonding`='2', `name`='Test Nature Res Cloak Cloth' WHERE `entry`=16116;
 UPDATE `item_template` SET `BuyPrice`='0', `SellPrice`='0', `RequiredLevel`='0', `maxcount`='0', `fire_res`='0', `armor`='0', `stat_type1`='0', `stat_value1`='0', `stat_type2`='0', `stat_value2`='0', `description`='', `Quality`='0', `ItemLevel`='0', `bonding`='0', `delay`='1000', `name`='NPC Equip 20782' WHERE `entry`=20782;
+UPDATE `item_template` SET `BuyPrice`='0', `SellPrice`='0', `RequiredLevel`='0', `maxcount`='0', `stat_type1`='0', `stat_value1`='0', `stat_type2`='0', `stat_value2`='0', `Quality`='0', `ItemLevel`='0', `bonding`='0', `delay`='1000', `name`='NPC Equip 21053' WHERE `entry`=21053;
+UPDATE `item_template` SET `BuyPrice`='0', `SellPrice`='0', `RequiredLevel`='0', `maxcount`='0', `stat_type1`='0', `stat_value1`='0', `stat_type2`='0', `stat_value2`='0', `stat_type3`='0', `stat_value3`='0', `Quality`='0', `ItemLevel`='0', `bonding`='0', `delay`='1000', `name`='NPC Equip 20783' WHERE `entry`=20783;
+UPDATE `item_template` SET `BuyPrice`='0', `SellPrice`='0', `RequiredLevel`='0', `maxcount`='0', `stat_type1`='0', `stat_value1`='0', `stat_type2`='0', `stat_value2`='0', `Quality`='0', `ItemLevel`='0', `bonding`='0', `delay`='1000', `name`='NPC Equip 24535' WHERE `entry`=24535;
 UPDATE `item_template` SET `BuyPrice`='1051883', `SellPrice`='210376', `spellid_1`='0', `spelltrigger_1`='0', `spellid_2`='0', `spelltrigger_2`='0', `stat_type1`='0', `stat_value1`='0', `stat_type2`='0', `stat_value2`='0', `stat_type3`='0', `stat_value3`='0', `AllowableClass`='32767', `description`='The weapon is infused and reinforced with Elementium.', `ItemLevel`='80', `name`='Blessed Qiraji Naturalist Staff UNUSED', `dmg_min1`='192', `dmg_max1`='289', `delay`='3000' WHERE `entry`=21276;
 
 -- The rows of the original game, as they were
@@ -108,8 +114,14 @@ UPDATE `smart_scripts` SET `event_param1`='20000', `event_param2`='20000', `acti
 UPDATE `smart_scripts` SET `action_type`='17', `action_param1`='30', `target_type`='1', `target_x`='0', `target_y`='0', `target_z`='0', `comment`='Magistrix Elosai - On Script - Change emote state' WHERE `entryorguid`='1709300' AND `source_type`='9' AND `id`='10' AND `link`='0';
 DELETE FROM `smart_scripts` WHERE `entryorguid`='1709300' AND `source_type`='9' AND `id`='12' AND `link`='0';
 UPDATE `item_template` SET `AllowableClass`='3' WHERE `entry`='18348';
+UPDATE `creature_text` SET `Language`='7' WHERE `CreatureID`='3946' AND `GroupID`='0' AND `ID`='0';
+UPDATE `creature_text` SET `Language`='7' WHERE `CreatureID`='3946' AND `GroupID`='1' AND `ID`='0';
+UPDATE `creature_text` SET `Language`='7' WHERE `CreatureID`='3946' AND `GroupID`='2' AND `ID`='0';
+UPDATE `creature_text` SET `Language`='7' WHERE `CreatureID`='3946' AND `GroupID`='3' AND `ID`='0';
+UPDATE `creature_text` SET `Language`='7' WHERE `CreatureID`='3946' AND `GroupID`='4' AND `ID`='0';
+UPDATE `gameobject_template_addon` SET `faction`='84' WHERE `entry`='19027';
 UPDATE `quest_template` SET `LogTitle`='Friend of the Sin''dorei', `QuestDescription`='This is the beginning of a new chapter in blood elf history, $N.  You''ve helped cement the bond between my race and yours, $r.$B$BTake the traitor''s head to Regent Lord Lor''themar Theron in Silvermoon City.  He''ll be eager to hear the news.' WHERE `ID`='9811';
-UPDATE `quest_offer_reward` SET `RewardText`='So you killed Dar''Khan, $R?  Impressive.  I''ve a feeling my people and yours will soon get to be very good friends.', `Emote1`='0', `Emote2`='0', `EmoteDelay2`='0' WHERE `ID`='9811';
+UPDATE `quest_offer_reward` SET `RewardText`='So you killed Dar''Khan, $R?  Impressive.  I''ve a feeling my people and yours will soon get to be very good friends.', `Emote1`='0', `Emote2`='0', `Emote3`='0', `EmoteDelay2`='0', `EmoteDelay3`='0' WHERE `ID`='9811';
 DELETE FROM `quest_details` WHERE `ID`='9811';
 UPDATE `quest_template` SET `LogTitle`='Envoy to the Horde', `QuestDescription`='There were doubts about our capabilities among our potential new allies.  Of what use could we be to them when perceived as unable to deal with our problems at home?$B$BThis changes everything.  No longer will our power be questioned.  We''ll be able to join the Horde as equals.$B$BTake this letter to Sylvanas, ruler of the Forsaken.  She''s already on our side but the news of Dar''Khan''s death will be music to her ears.  Prepare for a long trip, $N.  If all goes well she will send you to Orgrimmar.' WHERE `ID`='9812';
 UPDATE `quest_offer_reward` SET `RewardText`='It is done then. The foul traitor got what he deserved.$b$bYou''ve been of great service to the blood elves and to the Horde. Dar''khan was Thrall''s excuse to deny them entry into our alliance. You''ve cleared the way for a new Horde, $c.$b$bI also see that Lor''themar has additional news that will greatly improve his relations with Thrall. Excellent!', `Emote1`='0', `Emote2`='0', `Emote3`='0', `EmoteDelay2`='0', `EmoteDelay3`='0' WHERE `ID`='9812';
@@ -119,7 +131,7 @@ UPDATE `quest_offer_reward` SET `RewardText`='<Thrall begins to read the letter.
 DELETE FROM `quest_details` WHERE `ID`='9813';
 UPDATE `quest_template` SET `QuestDescription`='The ogres here are useful for little more than crude jokes, sour ale, and bouts of headbutting. When my ship, the Dawn Runner, ran aground, those curs from Theramore made off with my cargo and last surviving crewman. I made my way here searching for help, but those good-for-nothing ogres stared blankly at me when I told them my story.$B$BI could use the help of a reliable $r in recovering what remains of my cargo and freeing Ithania from North Point Tower, to the northeast, where they''re being held.' WHERE `ID`='9437';
 UPDATE `quest_request_items` SET `CompletionText`='Have you freed Ithania and reclaimed my cargo from those glorified privateers?' WHERE `ID`='9437';
-UPDATE `quest_offer_reward` SET `RewardText`='Well done, $N! As soon as Ithania has had time to rest and my preparations are complete, we''ll depart this sodden wasteland and head back to civilization.', `Emote1`='1', `Emote2`='0', `EmoteDelay2`='0' WHERE `ID`='9437';
+UPDATE `quest_offer_reward` SET `RewardText`='Well done, $N! As soon as Ithania has had time to rest and my preparations are complete, we''ll depart this sodden wasteland and head back to civilization.', `Emote1`='1', `Emote2`='0', `Emote3`='0', `EmoteDelay2`='0', `EmoteDelay3`='0' WHERE `ID`='9437';
 UPDATE `quest_details` SET `Emote1`='1', `Emote2`='0', `Emote3`='0', `Emote4`='0', `EmoteDelay2`='0', `EmoteDelay3`='0', `EmoteDelay4`='0' WHERE `ID`='9437';
 UPDATE `quest_template` SET `QuestDescription`='Several years ago, a lone elven master named Kariel Winthalus fled the devastation of his homeland with several ancient elven artifacts in tow.$B$BOur search for this lost master lead us from the ruins of Quel''Thalas, through the Burning Steppes, across the great expanses of the sea, to Feralas.$B$BWe suspect that the elf sought sanctuary in the halls of Eldre''Thalas (what is now known as Dire Maul).$B$BYou must find him, adventurer. Whether alive or dead, the knowledge he carried must be recovered!' WHERE `ID`='7481';
 DELETE FROM `quest_details` WHERE `ID`='891' AND `Emote1`='5' AND `Emote2`='1' AND `Emote3`='5' AND `Emote4`='0' AND `EmoteDelay1`='0' AND `EmoteDelay2`='600' AND `EmoteDelay3`='600' AND `EmoteDelay4`='0';

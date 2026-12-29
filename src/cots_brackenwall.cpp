@@ -1,6 +1,6 @@
 // Children of the Sun, quest 169: the Firemane attack Brackenwall from the west, from the north and through the main gate. Everything
 // here exists for one player, in a phase of his own. The gates, the roads and Balandar's place are the author's (27 December 2026).
-// Six ogres stand with him (they were thirteen until 1.6.0), each as strong as two. The Firemane come as they always did.
+// Six ogres stand with him, each as strong as two. The Firemane come as they always did.
 // Balandar cannot die, two ogres always stay on their feet, and the player is struck down instead of killed.
 #include "cots_azshara.h"
 #include "cots_common.h"
@@ -128,19 +128,19 @@ void Post(Creature* c, Position const& a)
 constexpr bool Loud = true, Soft = false;
 constexpr uint32 Ask = EMOTE_ONESHOT_QUESTION, Talks_ = EMOTE_ONESHOT_TALK, Shouts = EMOTE_ONESHOT_SHOUT, Points = EMOTE_ONESHOT_POINT, Cries = EMOTE_ONESHOT_EXCLAMATION;
 constexpr Line ToTheGate[] = {
-    { Bal, He, 1500, Cries, Loud, "The Enforcers are all out on the roads. It's up to us now!" }, { Bal, AnOgre, 0, Points, Loud, "To the back gate! Everybody! Come on, $N!" },
-    { AnOgre, Bal, 6500, Talks_, Soft, "Little cousin stand behind us!" }, { Bal, AnOgre, 0, EMOTE_ONESHOT_NO, Soft, "Little cousin stands in the middle!" } };
+    { Bal, He, 1500, Cries, Loud, "The Enforcers are out on the roads. The village stands or falls with us!" }, { Bal, AnOgre, 0, Points, Loud, "To the back gate, all of you! Come, $N!" },
+    { AnOgre, Bal, 6500, Talks_, Soft, "Little cousin stand behind us!" }, { Bal, AnOgre, 0, EMOTE_ONESHOT_NO, Soft, "Little cousin stands in the center!" } };
 constexpr Line FromTheWest[] = { { Bal, NoOne, 500, Points, Loud, "Here they come! Hold the gate!" } };
-constexpr Line FromTheNorth[] = { { AnOgre, Bal, 500, Points, Loud, "More! That way! Many more!" }, { Bal, NoOne, 0, Shouts, Loud, "Stay together! Stay together!" } };
-constexpr Line FallBack[] = { { Bal, NoOne, 300, Shouts, Loud, "There are too many of them! Back! Through the inner gate!" }, { Another, Bal, 5000, Points, Loud, "Here! Between huts! Smash here!" } };
+constexpr Line FromTheNorth[] = { { AnOgre, Bal, 500, Points, Loud, "More! That way! Many more!" }, { Bal, NoOne, 0, Shouts, Loud, "Hold together! Let none of them pass!" } };
+constexpr Line FallBack[] = { { Bal, NoOne, 300, Shouts, Loud, "Too many! Fall back! Through the inner gate!" }, { Another, Bal, 5000, Points, Loud, "Here! Between huts! Smash here!" } };
 constexpr Line NowTheMain[] = {
-    { AnOgre, Bal, 500, EMOTE_ONESHOT_LAUGH, Soft, "Ha! No more lizards!" }, { Another, Bal, 2800, Points, Loud, "Main gate! Big ones! Come quick!" }, { Bal, He, 2600, Points, Loud, "The main gate! Run, $N!" } };
+    { AnOgre, Bal, 500, EMOTE_ONESHOT_LAUGH, Soft, "Ha! No more lizards!" }, { Another, Bal, 2800, Points, Loud, "Main gate! Big ones! Come quick!" }, { Bal, He, 2600, Points, Loud, "The main gate! With me, $N!" } };
 constexpr Line BeforeTheEnd[] = {
-    { Bal, He, 5500, Talks_, Soft, "Stay close to me, $N. I'm terrified." }, { AnOgre, Bal, 0, Talks_, Soft, "Little brother stay in middle. We watch sides." }, { Bal, NoOne, 4500, Points, Loud, "Here they are! For Quel'Thalas! For Brackenwall!" } };
-constexpr Line HeIsHere[] = { { TheCaptain, Bal, 6500, Talks_, Loud, "An elf in the mud with ogres! Did nobody else want you?" }, { Bal, TheCaptain, 0, Cries, Loud, "They kept a place for me!" } };
+    { Bal, He, 5500, Talks_, Soft, "Stay at my side, $N. Their captain is mine." }, { AnOgre, Bal, 0, Talks_, Soft, "Little brother stay in middle. We watch sides." }, { Bal, NoOne, 4500, Points, Loud, "Here they are! For Quel'Thalas! For Brackenwall!" } };
+constexpr Line HeIsHere[] = { { TheCaptain, Bal, 6500, Talks_, Loud, "An elf in the mud with ogres! Did nobody else want you?" }, { Bal, TheCaptain, 0, Cries, Loud, "I stand where I have chosen to stand, worm! Come and move me!" } };
 constexpr Line AllDead[] = {
-    { Bal, He, 2500, Ask, Soft, "Is that all of them? $N, is that all?" }, { AnOgre, Bal, 0, EMOTE_ONESHOT_YES, Soft, "All dead. Little brother hit one on nose!" }, { Bal, AnOgre, 0, Cries, Soft, "I did! Did everybody see that?" },
-    { AnOgre, Bal, 0, EMOTE_ONESHOT_ROAR, Loud, "All see!" }, { Bal, NoOne, 3500, 0, Soft, "I think I have to sit down." } };
+    { Bal, He, 2500, Ask, Soft, "Report! Is anything still moving out there?" }, { AnOgre, Bal, 0, EMOTE_ONESHOT_YES, Soft, "All dead. Little brother hit one on nose!" }, { Bal, AnOgre, 0, Cries, Soft, "So I did. I trust that everybody saw it." },
+    { AnOgre, Bal, 0, EMOTE_ONESHOT_ROAR, Loud, "All see!" }, { Bal, NoOne, 3500, 0, Soft, "See to the wounded. And bring me the names of the fallen." } };
 constexpr Line GetUpNow[] = { { AnOgre, He, 300, EMOTE_ONESHOT_KNEEL, Soft, "Small one get up! Sleep later!" } };
 template <std::size_t N> bool Begin(Battle& b, Line const (&l)[N], bool now = false) { if (b.scene && !now) return false; b.scene = l; b.lines = N; b.at = 0; b.wait = l[0].wait; return true; }
 Creature* Person(Player* p, Battle& b, uint32 who)

@@ -18,8 +18,8 @@
 namespace Cots
 {
 constexpr char const* Source = "children-of-the-sun";
-// what a character keeps (character_settings). New ones go to the end: the old ones stay where version 1.0.0 put them.
-enum Kept : uint32 { KeptFound, KeptBuried, KeptTravelers, KeptScenes, KeptForestSong, KeptMarsh, KeptCaptives, KeptScouts, KeptDream, KeptCount };
+// what a character keeps (character_settings). New ones go to the end: the old ones stay where they are, because characters have them saved.
+enum Kept : uint32 { KeptFound, KeptBuried, KeptTravelers, KeptScenes, KeptForestSong, KeptMarsh, KeptCaptives, KeptScouts, KeptDream, KeptTracks, KeptCount };
 struct Memory : DataMap::Base { bool read = false; std::array<uint32, KeptCount> kept{}; };
 inline uint32 Remembered(Player* p, uint32 i)
 {

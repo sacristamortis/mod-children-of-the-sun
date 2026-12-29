@@ -3,6 +3,7 @@
 // kept from dying. The player is struck down instead of killed, so that there is no corpse to run to.
 #include "cots_azshara.h"
 #include "cots_common.h"
+#include "cots_memory_objects.h"
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
 #include "SpellAuras.h"
@@ -45,12 +46,12 @@ constexpr uint32 Nineteen = std::size(Corners); static_assert(Nineteen == 19);
 struct Spot { float x, y, o; };
 // the garrison inside the barrier: around their captain, at the mouths of the three roads, further out in the streets, and two with each wizard
 constexpr Spot Garrison[] = {
-    { 3539.0f, -5203.0f, 1.55f }, { 3542.0f, -5202.5f, 1.55f }, { 3549.0f, -5202.5f, 1.55f }, { 3552.0f, -5203.0f, 1.55f }, { 3540.5f, -5208.5f, 1.55f }, { 3550.5f, -5208.5f, 1.55f }, { 3536.0f, -5206.0f, 1.55f }, { 3555.0f, -5206.0f, 1.55f },
-    { 3570.0f, -5152.0f, 0.6f }, { 3573.0f, -5149.5f, 0.4f }, { 3576.0f, -5148.0f, 0.2f }, { 3568.0f, -5158.0f, 0.8f }, { 3579.0f, -5146.0f, 0.1f }, { 3583.0f, -5149.0f, 0.1f },
-    { 3510.0f, -5168.0f, 3.8f }, { 3512.0f, -5171.0f, 3.8f }, { 3508.0f, -5172.0f, 3.8f }, { 3505.0f, -5175.0f, 3.8f }, { 3514.0f, -5166.0f, 3.8f }, { 3503.0f, -5170.0f, 3.8f },
-    { 3517.0f, -5137.0f, 1.5f }, { 3521.0f, -5137.0f, 1.5f }, { 3525.0f, -5133.0f, 1.4f }, { 3516.0f, -5142.0f, 1.6f }, { 3522.0f, -5141.0f, 1.5f }, { 3526.0f, -5128.0f, 1.8f },
-    { 3603.0f, -5147.5f, 6.1f }, { 3607.0f, -5151.0f, 6.1f }, { 3484.0f, -5189.0f, 3.8f }, { 3480.0f, -5193.0f, 3.8f },
-    { 3541.0f, -5152.0f, 1.6f }, { 3547.0f, -5152.0f, 1.6f }, { 3638.5f, -5281.0f, 5.9f }, { 3640.5f, -5278.0f, 5.9f }, { 3469.0f, -5270.0f, 3.5f }, { 3469.0f, -5275.5f, 3.5f } };      // the two with Sael'hai are Ilyssa and Veredra
+    { 3539.0f, -5203.0f, 1.55f }, { 3542.0f, -5202.5f, 1.55f }, { 3552.0f, -5203.0f, 1.55f }, { 3540.5f, -5208.5f, 1.55f }, { 3550.5f, -5208.5f, 1.55f },
+    { 3570.0f, -5152.0f, 0.6f }, { 3576.0f, -5148.0f, 0.2f }, { 3568.0f, -5158.0f, 0.8f }, { 3579.0f, -5146.0f, 0.1f },
+    { 3510.0f, -5168.0f, 3.8f }, { 3508.0f, -5172.0f, 3.8f }, { 3505.0f, -5175.0f, 3.8f }, { 3514.0f, -5166.0f, 3.8f },
+    { 3517.0f, -5137.0f, 1.5f }, { 3525.0f, -5133.0f, 1.4f }, { 3522.0f, -5141.0f, 1.5f },
+    { 3607.0f, -5151.0f, 6.1f }, { 3484.0f, -5189.0f, 3.8f },
+    { 3540.4f, -5143.8f, 1.6f }, { 3547.4f, -5143.8f, 1.6f }, { 3643.2f, -5289.7f, 5.9f }, { 3639.5f, -5297.8f, 5.9f }, { 3460.2f, -5296.8f, 3.6f }, { 3456.3f, -5288.8f, 3.6f } };      // before the gazebos. The two with Sael'hai are Ilyssa and Veredra
 constexpr Place Infernals[] = { { 1, 3420.439f, -5155.455f, 81.873f, 0 }, { 1, 3478.128f, -5104.227f, 83.998f, 0 }, { 1, 3598.811f, -5096.879f, 84.358f, 0 }, { 1, 3619.594f, -5108.158f, 85.927f, 0 }, { 1, 3668.962f, -5152.891f, 82.811f, 0 }, { 1, 3693.409f, -5270.107f, 86.965f, 0 } };
 constexpr uint8 InfernalRoad[] = { South, West, North, North, North, North };
 constexpr Place Reavers[] = { { 1, 3509.375f, -5081.295f, 81.566f, 0 }, { 1, 3704.443f, -5233.922f, 85.668f, 0 } };
@@ -292,10 +293,10 @@ constexpr Line TheWords[] = {
     { OldVoice + 2, Nobody, 5000, 0, Soft, "...I never meant to use it for myself." },
     { OldVoice + 3, Nobody, 5000, 0, Soft, "...I shall open the barrier to him with my own hands!" },
     { Nobody, Nobody, 4500, 0, Soft, nullptr } };
-constexpr char const* OfTheFour[] = { "Nine more days, soldier. My mages have nothing left after that. Now let me work.", "Look at them hammering away out there! They could do that for a year. My side will hold.", "If this light goes out, run to the temple. Please don't ask me why.", "The queen is coming for us! I can feel it. It won't be long now!" };
+constexpr char const* OfTheFour[] = { "Nine more days, soldier. Beyond that, my mages have nothing left to give. Now let me work.", "Let them hammer away out there! They could do that for a year. My side will hold.", "If this light goes out, run to the temple. Do not ask me why.", "The queen is coming for us! I can feel it. It will not be long now!" };
 // what the messenger of the garrison says
-constexpr char const* NewsFour = "There you are! The captain wants to know how long the barrier will hold. Ask the four wizards, they can't leave their runes.";
-constexpr char const* NewsRider = "Come quickly! There's a rider outside, by Sael'hai's rune. He carries the queen's banner!";
+constexpr char const* NewsFour = "Soldier! The captain demands to know how long the barrier will hold. Ask the four wizards, for they cannot leave their runes.";
+constexpr char const* NewsRider = "Come quickly! A rider stands outside, by Sael'hai's rune. He carries the queen's banner!";
 constexpr char const* NewsHurry = "Hurry! She is already talking to him!";
 constexpr char const* NewsTemple = "This way! Up the steps, quickly!";
 constexpr char const* NewsDoor = "Stay at the door with us! They need time!";
@@ -308,19 +309,19 @@ constexpr Line TheBetrayal[] = {
     { TheHerald, SaelHai, 0, Points, Loud, "Her army stands behind that hill. Open the barrier, and your people will be safe by dawn." },
     { TheVeredra, TheHerald, 0, Points, Soft, "There are fel reavers on that field. How did you get past them?" },
     { TheHerald, TheVeredra, 0, Talks_, Loud, "At a gallop, soldier. It cost me forty riders." },
-    { SaelHai, TheVeredra, 0, 0, Soft, "Forty! And you question him like a thief?" },
+    { SaelHai, TheVeredra, 0, 0, Soft, "Forty of the queen's own riders! And you question him like a thief?" },
     { TheVeredra, SaelHai, 0, Talks_, Soft, "So would the captain. Nobody opens this barrier without her word." },
     { Nobody, Nobody, 0, 0, Soft, nullptr, ShowComes },
     { TheIlyssa, TheHerald, 1000, Points, Loud, "Behind you! Demons!" },
     { TheHerald, TheRider, 1500, Shouts, Loud, "For the queen! Cut them down!", ShowFight },
     { Nobody, Nobody, 9500, 0, Soft, nullptr, ShowSalute },
     { TheRider, SaelHai, 2500, Salutes, Loud, "For Azshara! For Eldarath!" },
-    { SaelHai, TheIlyssa, 0, 0, Soft, "They kill demons for us! What more do you want?" },
+    { SaelHai, TheIlyssa, 0, 0, Soft, "They have slain demons at our very gate! What further proof do you require?" },
     { TheIlyssa, TheVeredra, 0, Talks_, Soft, "They did fight for us, Veredra." },
     { TheVeredra, TheIlyssa, 0, ShakesHead, Soft, "You call that a fight? Those demons never struck back!" },
     { TheVeredra, TheCaptain, 0, Shouts, Loud, "Captain! Captain Ysendra! To the southern rune!" },
     { TheHerald, SaelHai, 0, Exclaims, Loud, "More of them are coming, my lady. Will you let the queen's riders die at your door?" },
-    { SaelHai, TheHerald, 0, 0, Soft, "The captain will be here in a moment. Please, wait for her!" },
+    { SaelHai, TheHerald, 0, 0, Soft, "The captain will be here in a moment. I beg you, wait for her!" },
     { TheHerald, SaelHai, 0, Talks_, Soft, "Your captain has given up on the queen. You never did. She asked for you, Sael'hai. By name." },
     { SaelHai, TheHerald, 0, 0, Soft, "By name...", LetGo },
     { TheIlyssa, SaelHai, 3000, Pleads, Soft, "My lady, please! Put your hands back on the rune!" },
@@ -337,13 +338,13 @@ constexpr Line TheBetrayal[] = {
     { SaelHai, TheHerald, 3000, Ask, Soft, "Where is the queen? Where is..." },
     { Nobody, Nobody, 2000, 0, Soft, nullptr, HeraldStrikes },
     { TheCaptain, ThePlayer, 1000, Shouts, Loud, "To the square! All of you, to me! Hold the streets!", CaptainReturns } };
-constexpr Line AtTheSquare[] = { { TheCaptain, ThePlayer, 500, Shouts, Loud, "Damn her! When the barrier fell, it must have killed the others too." }, { TheCaptain, ThePlayer, 0, Points, Loud, "See to the civilians! There's no time!" }, { TheCaptain, Nobody, 9000, Shouts, Loud, "Hold the line! Let the people get through!" } };
-constexpr Line FallBack[] = { { TheCaptain, ThePlayer, 500, Shouts, Loud, "We're losing the streets! To the temple! Run!" } };
+constexpr Line AtTheSquare[] = { { TheCaptain, ThePlayer, 500, Shouts, Loud, "Damn her! The barrier has taken the other three with it. Nobody can raise it again!" }, { TheCaptain, ThePlayer, 0, Points, Loud, "See to the civilians! There is no time!" }, { TheCaptain, Nobody, 9000, Shouts, Loud, "Hold the line! Let the people get through!" } };
+constexpr Line FallBack[] = { { TheCaptain, ThePlayer, 500, Shouts, Loud, "The streets are lost! To the temple! Run!" } };
 constexpr Line ThePillar[] = { { TheCaptain, Nobody, 500, Points, Loud, "Archers, the pillar! Bring it down!", Aim }, { Nobody, Nobody, 1500, 0, Soft, nullptr, Loose }, { Nobody, Nobody, 1000, 0, Soft, nullptr, Collapse } };
 constexpr Line ThePortal[] = {
     { Nobody, Nobody, 2500, 0, Soft, nullptr, OpenPortal },
     { TheCaptain, TheApprentice, 2500, Ask, Loud, "A portal? Who made this?" },
-    { TheApprentice, TheCaptain, 0, Bows, Loud, "Magister Markri, Captain. He was afraid to tell you." },
+    { TheApprentice, TheCaptain, 0, Bows, Loud, "Magister Markri, Captain. He kept it secret, even from you." },
     { TheCaptain, TheApprentice, 0, Ask, Loud, "How long can you hold it?" },
     { TheApprentice, TheCaptain, 0, Nods, Loud, "As long as I can stand." },
     { TheCaptain, Nobody, 0, Points, Loud, "Then go! All of you, go!", NowRun } };
@@ -451,8 +452,8 @@ void Move(Player* p, Dream& d, Place const& a) { d.mine = true; p->TeleportTo(a.
 // ---- 1: the barrier
 void Wizards(Player* p, Dream& d)
 {
-    // each stands before his own rune, with his face to it; Sael'hai where the author has put her
-    static constexpr Place at[] = { { 1, 3543.9f, -5151.6f, 82.9f, 1.57f }, { 1, 3640.0f, -5281.9f, 90.3f, 5.85f }, { 1, 3468.2f, -5271.7f, 89.2f, 3.6f }, SaelhaiAt };
+    // three of them stand in the middle of their gazebos, each with a rune at the feet; Sael'hai is out on the road
+    static constexpr Place at[] = { { 1, 3544.29f, -5152.19f, 82.64f, 1.57f }, { 1, 3634.74f, -5290.69f, 90.28f, 5.85f }, { 1, 3464.75f, -5289.59f, 90.5f, 3.6f }, SaelhaiAt };
     for (uint32 i = 0; i < 4; ++i)
         if (Soul* s = Add(p, d, Wizard, i == 3 ? uint32(Saelhai) : Bethamara + i, at[i].x, at[i].y, at[i].z, at[i].o, Stands))
             if (Creature* c = Find(p, s->guid))
@@ -468,6 +469,7 @@ void Wizards(Player* p, Dream& d)
         if (Soul* s = Add(p, d, Soldier, i ? Veredra : Ilyssa, 3414.5f, i ? -5248.0f : -5242.0f, 85.3f, 3.3f, Acts)) { (i ? d.veredra : d.ilyssa) = s->guid; if (Creature* c = Find(p, s->guid)) { c->SetUInt32Value(UNIT_NPC_EMOTESTATE, 0); c->SetSheath(SHEATH_STATE_UNARMED); } }
 }
 void Dome(Player* p, Dream& d) { if (GameObject* g = Put(p, d, TheDome, DomeX, DomeY, DomeZ, 4.712389f, true)) { d.dome = g->GetGUID(); g->EnableCollision(false); } }
+bool Defended(uint32 n) { return n != 3 && n != 5; }      // elsewhere the demons have the field to themselves
 void Outside(Player* p, Dream& d, uint32 n, bool first)
 {
     // one knot of the fight before the barrier: an infernal of the author's, two felguards beside it, and two soldiers who were caught on the wrong side
@@ -478,6 +480,7 @@ void Outside(Player* p, Dream& d, uint32 n, bool first)
         for (int8 k : { -1, 1 }) Add(p, d, Demon, DreamFelguard, i.x + 4.5f * k * tx + 1.5f * ox, i.y + 4.5f * k * ty + 1.5f * oy, i.z, in, Beats, InfernalRoad[n], k, true);
     }
     float const far = first ? 6.5f : 26.0f;
+    if (!Defended(n)) return;
     for (int8 k : { -1, 1 })
         if (Soul* s = Add(p, d, k < 0 ? Soldier : Archer, k < 0 ? EldarathSoldier : EldarathArcher, i.x + far * ox + 3.0f * k * tx, i.y + far * oy + 3.0f * k * ty, i.z, in, Stands, InfernalRoad[n], k, true))
             s->post.Relocate(i.x + 5.0f * ox + 3.0f * k * tx, i.y + 5.0f * oy + 3.0f * k * ty, i.z, in);
@@ -489,6 +492,12 @@ void Flee(Player* p, Dream& d, uint8 road, float along)
     float const x = w[i].GetPositionX() + (w[i + 1].GetPositionX() - w[i].GetPositionX()) * t, y = w[i].GetPositionY() + (w[i + 1].GetPositionY() - w[i].GetPositionY()) * t;
     int8 const lane = int8(irand(-1, 1));
     Add(p, d, Folk, Citizen(), x + frand(-1.0f, 1.0f), y + frand(-1.0f, 1.0f), w[i].GetPositionZ(), std::atan2(w[i + 1].GetPositionY() - y, w[i + 1].GetPositionX() - x), Marches, road, lane);
+}
+// the city as it was: the author's towers, halls, lamps and gazebos. They stand for as long as the memory lasts, and go with everything else
+void City(Player* p, Dream& d)
+{
+    for (Piece const& a : TheCity)
+        if (GameObject* g = p->SummonGameObject(a.entry, a.x, a.y, a.z, a.o, a.q[0], a.q[1], a.q[2], a.q[3], 3600, false)) { g->SetVisibilityDistanceOverride(VisibilityDistanceType::Gigantic); d.things.push_back(g->GetGUID()); }
 }
 void Settle(Player* p, Dream& d)
 {
@@ -515,7 +524,7 @@ void Enter(Player* p, Dream& d)
     d.outside = p->GetPhaseMask(); Remember(p, KeptDream, 1);
     p->CastSpell(p, TeleportFlash, true); Shake(p);
     p->SetPhaseMask(DreamPhase, true); HideThree(p);
-    p->AddAura(GhostVisual, p); Sky(p, GhostSky, 1500);
+    p->AddAura(GhostVisual, p); Sky(p, GhostSky, 1500); City(p, d);
     if (!Count(p, CreditStreets)) { StartBarrier(p, d); return; }
     // he has fought in these streets before: from the temple on
     Settle(p, d); Move(p, d, Threshold); Go(d, Retreat); d.step = 1;
@@ -666,7 +675,7 @@ void StartRetreat(Player* p, Dream& d)
 void FillTemple(Player* p, Dream& d)
 {
     for (Place const& a : Archers) Add(p, d, Archer, EldarathArcher, a.x, a.y, a.z, a.o, Stands);
-    for (uint32 i = 0; i < 9; ++i) { Position const q = Room(12 + i); Add(p, d, i % 3 == 1 ? Archer : Soldier, i % 3 == 1 ? EldarathArcher : EldarathSoldier, q.GetPositionX(), q.GetPositionY(), q.GetPositionZ(), q.GetOrientation(), Stands); }
+    for (uint32 i = 0; i < 6; ++i) { Position const q = Room(12 + i); Add(p, d, i % 3 == 1 ? Archer : Soldier, i % 3 == 1 ? EldarathArcher : EldarathSoldier, q.GetPositionX(), q.GetPositionY(), q.GetPositionZ(), q.GetOrientation(), Stands); }
     if (Soul* s = Add(p, d, Wizard, MarkrisApprentice, MarkriTemple.x, MarkriTemple.y, MarkriTemple.z, MarkriTemple.o, Stands)) if (Creature* c = Find(p, s->guid)) { d.apprentice = c->GetGUID(); c->SetImmuneToNPC(true); }
     for (Place const& a : Corners) Add(p, d, Folk, Citizen(), a.x, a.y, a.z, a.o, Cowers);
     if (Creature* c = Call(p, PillarMark, Rocks.x, Rocks.y, Rocks.z + 4.0f, 0.0f)) d.pillar = c->GetGUID();
@@ -948,7 +957,7 @@ void Update(Player* p, Dream& d)
             {
                 d.relief = 0; std::array<uint32, std::size(Infernals)> n{};
                 for (Soul& s : d.souls) if (s.outside && Elf(s)) if (Creature* c = Find(p, s.guid)) if (c->IsAlive()) for (uint32 i = 0; i < n.size(); ++i) if (c->GetExactDist2d(Infernals[i].x, Infernals[i].y) < 40.0f) ++n[i];
-                for (uint32 i = 0; i < n.size(); ++i) if (!n[i]) Outside(p, d, i, false);
+                for (uint32 i = 0; i < n.size(); ++i) if (!n[i] && Defended(i)) Outside(p, d, i, false);
             }
             if (d.stage == Barrier && d.spoken == 15 && !d.scene) { Go(d, Horn); d.told = 0; }
             if (d.stage == Horn)
@@ -971,7 +980,7 @@ void Update(Player* p, Dream& d)
             if (!d.square && Near(p, Square, 45.0f, 25.0f)) if (Creature* c = Find(p, d.ysendra)) if (p->GetDistance(c) < 45.0f && c->GetExactDist2d(Square.x, Square.y) < 40.0f) d.square = Begin(d, AtTheSquare);
             if (d.in > 45000 && d.in % 5000 < Tick) d.fury += 0.12f;
             bool const here = Near(p, Square, 60.0f, 25.0f) || d.in > 100000;
-            if (here && !d.down && ((d.in > 80000 && d.soldiers <= 14) || d.in > 120000)) StartRetreat(p, d);
+            if (here && !d.down && ((d.in > 80000 && d.soldiers <= 9) || d.in > 120000)) StartRetreat(p, d);
             break;
         }
         case Retreat:

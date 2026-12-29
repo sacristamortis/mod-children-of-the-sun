@@ -62,14 +62,14 @@ void UpdateDrag(Player* p, State& s)
 // ---- after Deatholme: Tranquillien, and the streets of Silvermoon
 struct Greets { uint32 entry, emote; char const* text; };
 constexpr Greets Tranquillien[] = {
-    { 16252, EMOTE_ONESHOT_SALUTE, "Dar'Khan is dead! Tonight this town belongs to you." }, { 16289, EMOTE_ONESHOT_QUESTION, "There you are! Is it true? Is he really dead?" },
-    { 16231, EMOTE_ONESHOT_LAUGH, "I've been saving a bottle for the end of the war. Come and find me later!" }, { 16251, EMOTE_ONESHOT_YES, "We watched that tower for months. You just walked in." },
-    { 16200, EMOTE_ONESHOT_SALUTE, "Three of you went in there, and three came out. Nicely done." }, { 16213, EMOTE_ONESHOT_CHEER, "That's for everyone we lost in there! Thank you!" },
-    { 16199, EMOTE_ONESHOT_BOW, "I slept last night. The whole night! Thank you." }, { 16205, EMOTE_ONESHOT_BOW, "My brother can rest now. I won't forget this, $N." },
-    { 16197, EMOTE_ONESHOT_EXCLAMATION, "Dar'Khan is dead! Has everybody heard?" }, { 16198, EMOTE_ONESHOT_YES, "I owe you a drink. I think we all do." },
-    { 16542, EMOTE_ONESHOT_WAVE, "Your money's no good here tonight, $N!" }, { 16253, EMOTE_ONESHOT_LAUGH, "I'm cooking for the whole town! Don't ask what it is." }, { 16528, EMOTE_ONESHOT_CHEER, "Here comes $N! Three cheers for $N!" } };
-constexpr char const* ToElves[] = { "Bal'a dash, $N! The south is ours again!", "Look! That's the one who killed Dar'Khan!", "My sister is buried in the Ghostlands. Thank you.", "Is it true, $N? Is he really dead?", "You look tired, $N. Go home and get some sleep. You've earned it.", "My children slept through the night. All three of them!" };
-constexpr char const* ToOthers[] = { "You there! You're the one who killed the traitor, aren't you?", "You came all this way for us. I won't forget that, $N.", "The Horde sent you? Then I was wrong about the Horde.", "You'll always have a friend in this city, $N.", "My brother died in Deatholme. Thank you.", "Welcome to Silvermoon, $N! You're the talk of the whole city." };
+    { 16252, EMOTE_ONESHOT_SALUTE, "The traitor is dead. Tranquillien salutes you, $N." }, { 16289, EMOTE_ONESHOT_QUESTION, "Is it confirmed? Dar'Khan is dead? Then Silvermoon must be told at once!" },
+    { 16231, EMOTE_ONESHOT_LAUGH, "I hear that he died badly. How delightful!" }, { 16251, EMOTE_ONESHOT_YES, "We watched that tower for months. You walked in and finished it." },
+    { 16200, EMOTE_ONESHOT_SALUTE, "Three went in. Three came out. Clean work." }, { 16213, EMOTE_ONESHOT_CHEER, "The traitor is dead, and Quel'Thalas stands! Well fought, $N!" },
+    { 16199, EMOTE_ONESHOT_BOW, "The finest magisters of the realm could not break that tower. You have my respect, $N." }, { 16205, EMOTE_ONESHOT_BOW, "The Sunwell has been avenged, $N. The magisters of Silvermoon are in your debt." },
+    { 16197, EMOTE_ONESHOT_EXCLAMATION, "Dar'Khan is dead! Let the criers carry it through all of Quel'Thalas!" }, { 16198, EMOTE_ONESHOT_QUESTION, "His remains may still be of use to science. You did leave some, I trust?" },
+    { 16542, EMOTE_ONESHOT_BOW, "The finest room in Tranquillien is yours tonight, $N!" }, { 16253, EMOTE_ONESHOT_EXCLAMATION, "A feast for the whole town! Do not ask what it is." }, { 16528, EMOTE_ONESHOT_CHEER, "Make way for $N! Make way for the slayer of Dar'Khan!" } };
+constexpr char const* ToElves[] = { "Bal'a dash, $N! The south is ours again!", "Behold the slayer of Dar'Khan Drathir!", "You have avenged the Sunwell, $N. Quel'Thalas does not forget.", "They will speak your name in the Court of the Sun tonight, $N.", "The magisters have been debating since sunrise how you accomplished it, $N!", "House and title count for little beside a deed like yours, $N." };
+constexpr char const* ToOthers[] = { "There goes the one who killed the traitor! Remember that face.", "Walk these streets as our equal, $N. Few outsiders ever earn that right.", "So the Horde has champions after all. Silvermoon takes note, $N.", "An outsider succeeded where our own captains hesitated. Remarkable!", "Dar'Khan fell by your hand, $N? Then this city owes you a great deal.", "Welcome to Silvermoon, $N! The entire court speaks of you." };
 bool WarchiefKnows(Player* p) { return Done(p, WarchiefElf) || Done(p, WarchiefOthers); }
 void UpdateGreetings(Player* p, State& s)
 {
@@ -104,7 +104,7 @@ void UpdateGreetings(Player* p, State& s)
         }
         else
         {
-            std::string const t = e == 18147 ? "The Farstriders drink to you tonight, $N!" : e == 17769 ? "I'd be proud to fight beside you, $N." : p->getRace() == RACE_BLOODELF ? ToElves[s.line % std::size(ToElves)] : ToOthers[s.line % std::size(ToOthers)];
+            std::string const t = e == 18147 ? "The Farstriders salute you, $N!" : e == 17769 ? "I would gladly serve beside you, $N." : p->getRace() == RACE_BLOODELF ? ToElves[s.line % std::size(ToElves)] : ToOthers[s.line % std::size(ToOthers)];
             ++s.line; Tell(p, c, t.find("hank you") != std::string::npos ? uint32(EMOTE_ONESHOT_BOW) : t[0] == 'B' || t[0] == 'W' ? uint32(EMOTE_ONESHOT_WAVE) : t[0] == 'L' ? uint32(EMOTE_ONESHOT_POINT) : Gesture(0, false, t), false, ForPlayer(p, t)); s.quiet = known ? 90000 : 14000;
         }
         return;
@@ -169,8 +169,8 @@ void UpdateScar(Player* p, State& s)
     if (!s.step) return;
     if (s.words > Tick) { s.words -= Tick; return; }
     if (!v || !m) { s.step = 0; return; }
-    if (s.step == 1) { TurnTo(v, m); Tell(p, v, EMOTE_ONESHOT_TALK, false, "You said that nothing would ever grow here."); s.words = 4500; s.step = 2; }
-    else { Tell(p, m, 0, false, "I've never been so glad to be wrong."); s.step = 0; }
+    if (s.step == 1) { TurnTo(v, m); Tell(p, v, EMOTE_ONESHOT_TALK, false, "You assured me that nothing would ever grow here."); s.words = 4500; s.step = 2; }
+    else { Tell(p, m, 0, false, "I have never been so glad to be wrong."); s.step = 0; }
 }
 
 void Clear(Player* p, State& s)
@@ -182,7 +182,7 @@ class cots_life_player : public PlayerScript
 {
 public:
     cots_life_player() : PlayerScript("cots_life_player", { PLAYERHOOK_ON_SEND_INITIAL_PACKETS_BEFORE_ADD_TO_MAP, PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_BEFORE_LOGOUT, PLAYERHOOK_ON_BEFORE_TELEPORT }) { }
-    // Until 1.4.1 the staff was another item, one that the game knows no place on the back for. Whoever owns it gets the new one, with everything he has done to it.
+    // Before the release the staff was another item, one that the game knows no place on the back for. Whoever owns it gets the new one, with everything he has done to it.
     void OnPlayerSendInitialPacketsBeforeAddToMap(Player* p, WorldPacket&) override
     {
         if (p->IsInWorld()) return;

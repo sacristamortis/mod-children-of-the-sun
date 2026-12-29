@@ -1,0 +1,1374 @@
+{
+ "about": "The author's objects from Noggit, 28 December 2026: 'memory' stands in Eldarath for as long as the memory lasts, 'mojache' in the hut at Camp Mojache. looks: models the game has no number for",
+ "looks": [
+  {
+   "id": 9667,
+   "model": "creature\\portal\\portalbluearcane.mdx",
+   "box": [
+    -3,
+    -3,
+    0,
+    3,
+    3,
+    6
+   ]
+  },
+  {
+   "id": 9668,
+   "model": "world\\generic\\nightelf\\passive doodads\\furniture\\elvenstonetable01.mdx",
+   "box": [
+    -0.93,
+    -0.93,
+    -0.01,
+    0.92,
+    0.92,
+    1.84
+   ]
+  },
+  {
+   "id": 9669,
+   "model": "world\\generic\\nightelf\\passive doodads\\gazibos\\kalidargazibo.mdx",
+   "box": [
+    -5.47,
+    -5.46,
+    -0.38,
+    5.79,
+    5.92,
+    20.0
+   ]
+  },
+  {
+   "id": 9670,
+   "model": "world\\generic\\nightelf\\passive doodads\\glaivethrower\\nightelfglaivethrower_doodad01.mdx",
+   "box": [
+    -5.73,
+    -4.44,
+    0.0,
+    5.86,
+    4.8,
+    5.47
+   ]
+  },
+  {
+   "id": 9671,
+   "model": "world\\generic\\nightelf\\passive doodads\\pottery\\elvenpottery03.mdx",
+   "box": [
+    -1.14,
+    -1.16,
+    -0.03,
+    1.17,
+    1.15,
+    0.72
+   ]
+  },
+  {
+   "id": 9672,
+   "model": "world\\generic\\nightelf\\passive doodads\\pottery\\elvenpottery04.mdx",
+   "box": [
+    -0.67,
+    -0.71,
+    0.0,
+    0.74,
+    0.69,
+    2.36
+   ]
+  },
+  {
+   "id": 9673,
+   "model": "world\\generic\\nightelf\\passive doodads\\ruins\\azrelfruin01.mdx",
+   "box": [
+    -12.14,
+    -11.02,
+    -0.26,
+    8.81,
+    12.67,
+    29.94
+   ]
+  },
+  {
+   "id": 9674,
+   "model": "world\\generic\\nightelf\\passive doodads\\ruins\\azrelfruin08.mdx",
+   "box": [
+    -9.45,
+    -2.97,
+    -0.43,
+    8.91,
+    3.46,
+    21.32
+   ]
+  },
+  {
+   "id": 9675,
+   "model": "world\\generic\\nightelf\\passive doodads\\ruins\\azrelfruin10.mdx",
+   "box": [
+    -9.22,
+    -0.73,
+    -0.21,
+    8.67,
+    1.7,
+    8.46
+   ]
+  },
+  {
+   "id": 9676,
+   "model": "world\\generic\\nightelf\\passive doodads\\statues\\statuenepriestess.mdx",
+   "box": [
+    -3,
+    -3,
+    0,
+    3,
+    3,
+    6
+   ]
+  },
+  {
+   "id": 9677,
+   "model": "world\\generic\\nightelf\\passive doodads\\wagons\\nightelfcart.mdx",
+   "box": [
+    -1.06,
+    -2.44,
+    -0.01,
+    1.25,
+    2.43,
+    3.73
+   ]
+  },
+  {
+   "id": 9678,
+   "model": "world\\generic\\nightelf\\passive doodads\\wagons\\nightelfwagon.mdx",
+   "box": [
+    -2.51,
+    -4.64,
+    -0.06,
+    2.3,
+    4.46,
+    4.92
+   ]
+  },
+  {
+   "id": 9679,
+   "model": "world\\wmo\\kalimdor\\buildings\\classicalelfruins\\azrclassicalelfruin01.wmo",
+   "box": [
+    -15.96,
+    -16.68,
+    -1.25,
+    17.66,
+    18.25,
+    35.13
+   ]
+  },
+  {
+   "id": 9680,
+   "model": "world\\wmo\\kalimdor\\buildings\\classicalelfruins\\azrclassicalelfruin05.wmo",
+   "box": [
+    -20.16,
+    -16.06,
+    -1.98,
+    22.13,
+    16.31,
+    36.51
+   ]
+  },
+  {
+   "id": 9681,
+   "model": "world\\wmo\\kalimdor\\buildings\\nightelfguardtower\\dsnightelfguardtower.wmo",
+   "box": [
+    -21.85,
+    -17.51,
+    -0.65,
+    18.71,
+    17.5,
+    66.67
+   ]
+  },
+  {
+   "id": 9682,
+   "model": "world\\wmo\\kalimdor\\buildings\\nightelfguardtower\\nightelfpvpguardtower.wmo",
+   "box": [
+    -34.21,
+    -18.92,
+    -1.42,
+    19.39,
+    18.64,
+    72.58
+   ]
+  },
+  {
+   "id": 9683,
+   "model": "world\\expansion01\\doodads\\generic\\bloodelf\\crate\\be_crate01.mdx",
+   "box": [
+    -0.67,
+    -0.95,
+    -0.01,
+    0.67,
+    0.95,
+    0.38
+   ]
+  }
+ ],
+ "kinds": [
+  {
+   "entry": 9700170,
+   "display": 9667,
+   "size": 3.491,
+   "name": "Portal"
+  },
+  {
+   "entry": 9700171,
+   "display": 8518,
+   "size": 1.0,
+   "name": "Barrel"
+  },
+  {
+   "entry": 9700172,
+   "display": 6912,
+   "size": 1.0,
+   "name": "Stone Stool"
+  },
+  {
+   "entry": 9700173,
+   "display": 9668,
+   "size": 1.0,
+   "name": "Stone Table"
+  },
+  {
+   "entry": 9700174,
+   "display": 9669,
+   "size": 1.0,
+   "name": "Gazebo"
+  },
+  {
+   "entry": 9700175,
+   "display": 9670,
+   "size": 1.0,
+   "name": "Glaive Thrower"
+  },
+  {
+   "entry": 9700176,
+   "display": 8577,
+   "size": 1.0,
+   "name": "Street Lamp"
+  },
+  {
+   "entry": 9700177,
+   "display": 256,
+   "size": 1.0,
+   "name": "Pottery"
+  },
+  {
+   "entry": 9700178,
+   "display": 9671,
+   "size": 1.0,
+   "name": "Pottery"
+  },
+  {
+   "entry": 9700179,
+   "display": 9672,
+   "size": 1.0,
+   "name": "Pottery"
+  },
+  {
+   "entry": 9700180,
+   "display": 9673,
+   "size": 1.0,
+   "name": "Hall of Eldarath"
+  },
+  {
+   "entry": 9700181,
+   "display": 9674,
+   "size": 1.0,
+   "name": "Hall of Eldarath"
+  },
+  {
+   "entry": 9700182,
+   "display": 9675,
+   "size": 1.0,
+   "name": "Hall of Eldarath"
+  },
+  {
+   "entry": 9700183,
+   "display": 9676,
+   "size": 1.0,
+   "name": "Statue"
+  },
+  {
+   "entry": 9700184,
+   "display": 9677,
+   "size": 1.0,
+   "name": "Cart"
+  },
+  {
+   "entry": 9700185,
+   "display": 9678,
+   "size": 1.0,
+   "name": "Wagon"
+  },
+  {
+   "entry": 9700186,
+   "display": 2048,
+   "size": 1.0,
+   "name": "Shrine"
+  },
+  {
+   "entry": 9700187,
+   "display": 9679,
+   "size": 1,
+   "name": "Hall of Eldarath"
+  },
+  {
+   "entry": 9700188,
+   "display": 9680,
+   "size": 1,
+   "name": "Hall of Eldarath"
+  },
+  {
+   "entry": 9700189,
+   "display": 9681,
+   "size": 1,
+   "name": "Tower of Eldarath"
+  },
+  {
+   "entry": 9700190,
+   "display": 9682,
+   "size": 1,
+   "name": "Tower of Eldarath"
+  },
+  {
+   "entry": 9700191,
+   "display": 6476,
+   "size": 1.0,
+   "name": "Scrying Orb"
+  },
+  {
+   "entry": 9700192,
+   "display": 9683,
+   "size": 1.0,
+   "name": "Crate"
+  },
+  {
+   "entry": 9700193,
+   "display": 6475,
+   "size": 1.0,
+   "name": "Book"
+  },
+  {
+   "entry": 9700194,
+   "display": 8705,
+   "size": 1.282,
+   "name": "Scrolls"
+  },
+  {
+   "entry": 9700195,
+   "display": 323,
+   "size": 1.0,
+   "name": "Sack"
+  }
+ ],
+ "things": [
+  {
+   "where": "memory",
+   "entry": 9700170,
+   "model": "portalbluearcane.m2",
+   "x": 3503.658,
+   "y": -5023.56,
+   "z": 90.568,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700170,
+   "model": "portalbluearcane.m2",
+   "x": 3395.014,
+   "y": -5119.699,
+   "z": 83.648,
+   "o": 5.72468,
+   "q": [
+    0.0,
+    -0.0,
+    -0.275637,
+    0.961262
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700170,
+   "model": "portalbluearcane.m2",
+   "x": 3311.85,
+   "y": -5256.755,
+   "z": 83.608,
+   "o": 0.064,
+   "q": [
+    0.000186,
+    0.005815,
+    0.031992,
+    0.999471
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700170,
+   "model": "portalbluearcane.m2",
+   "x": 3754.615,
+   "y": -5284.437,
+   "z": 83.18,
+   "o": 5.55596,
+   "q": [
+    0.0,
+    -0.0,
+    -0.355651,
+    0.934619
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700171,
+   "model": "elfbarrel01.m2",
+   "x": 3561.97,
+   "y": -5157.372,
+   "z": 81.281,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700171,
+   "model": "elfbarrel01.m2",
+   "x": 3535.347,
+   "y": -5167.511,
+   "z": 81.293,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700171,
+   "model": "elfbarrel01.m2",
+   "x": 3638.289,
+   "y": -5172.296,
+   "z": 79.985,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700172,
+   "model": "elvenstonestool01.m2",
+   "x": 3580.283,
+   "y": -5154.204,
+   "z": 80.879,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700172,
+   "model": "elvenstonestool01.m2",
+   "x": 3541.756,
+   "y": -5169.906,
+   "z": 81.16,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700172,
+   "model": "elvenstonestool01.m2",
+   "x": 3593.489,
+   "y": -5183.109,
+   "z": 83.57,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700172,
+   "model": "elvenstonestool01.m2",
+   "x": 3589.814,
+   "y": -5186.234,
+   "z": 83.909,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700173,
+   "model": "elvenstonetable01.m2",
+   "x": 3592.261,
+   "y": -5185.38,
+   "z": 83.979,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700174,
+   "model": "kalidargazibo.m2",
+   "x": 3544.294,
+   "y": -5152.187,
+   "z": 82.318,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700174,
+   "model": "kalidargazibo.m2",
+   "x": 3464.752,
+   "y": -5289.589,
+   "z": 90.072,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700174,
+   "model": "kalidargazibo.m2",
+   "x": 3634.736,
+   "y": -5290.693,
+   "z": 89.925,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700175,
+   "model": "nightelfglaivethrower_doodad01.m2",
+   "x": 3491.149,
+   "y": -5153.019,
+   "z": 83.94,
+   "o": 2.79243,
+   "q": [
+    0.066745,
+    0.023349,
+    0.982703,
+    0.171155
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700175,
+   "model": "nightelfglaivethrower_doodad01.m2",
+   "x": 3595.83,
+   "y": -5162.904,
+   "z": 80.67,
+   "o": 3.26795,
+   "q": [
+    0.021617,
+    0.019013,
+    0.997566,
+    -0.063511
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700175,
+   "model": "nightelfglaivethrower_doodad01.m2",
+   "x": 3489.741,
+   "y": -5205.001,
+   "z": 85.135,
+   "o": 0.45117,
+   "q": [
+    -0.110191,
+    -0.051464,
+    0.219036,
+    0.968108
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700175,
+   "model": "nightelfglaivethrower_doodad01.m2",
+   "x": 3567.974,
+   "y": -5222.451,
+   "z": 86.015,
+   "o": 1.91372,
+   "q": [
+    -0.058317,
+    0.012371,
+    0.816675,
+    0.57401
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3534.272,
+   "y": -5107.251,
+   "z": 82.772,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3516.353,
+   "y": -5115.906,
+   "z": 82.083,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3579.693,
+   "y": -5134.286,
+   "z": 82.015,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3629.245,
+   "y": -5144.72,
+   "z": 79.586,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3579.292,
+   "y": -5156.41,
+   "z": 80.687,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3507.741,
+   "y": -5158.007,
+   "z": 81.103,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3519.039,
+   "y": -5174.933,
+   "z": 81.594,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3644.098,
+   "y": -5175.089,
+   "z": 79.573,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3463.8,
+   "y": -5190.863,
+   "z": 81.243,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3539.263,
+   "y": -5215.538,
+   "z": 84.125,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3553.331,
+   "y": -5215.714,
+   "z": 84.412,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3452.976,
+   "y": -5225.14,
+   "z": 83.151,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3415.147,
+   "y": -5228.771,
+   "z": 83.534,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3551.865,
+   "y": -5237.029,
+   "z": 89.64,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3539.026,
+   "y": -5237.679,
+   "z": 90.369,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3539.634,
+   "y": -5262.007,
+   "z": 100.405,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700176,
+   "model": "darnassusstreetlamp02.m2",
+   "x": 3552.408,
+   "y": -5262.265,
+   "z": 100.125,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700177,
+   "model": "elvenpottery01.m2",
+   "x": 3562.224,
+   "y": -5156.181,
+   "z": 81.155,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700177,
+   "model": "elvenpottery01.m2",
+   "x": 3546.362,
+   "y": -5169.472,
+   "z": 81.229,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700178,
+   "model": "elvenpottery03.m2",
+   "x": 3547.562,
+   "y": -5170.786,
+   "z": 81.196,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700179,
+   "model": "elvenpottery04.m2",
+   "x": 3560.943,
+   "y": -5156.806,
+   "z": 81.163,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700179,
+   "model": "elvenpottery04.m2",
+   "x": 3534.743,
+   "y": -5166.115,
+   "z": 81.09,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700179,
+   "model": "elvenpottery04.m2",
+   "x": 3548.107,
+   "y": -5169.097,
+   "z": 81.214,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700180,
+   "model": "azrelfruin01.m2",
+   "x": 3534.841,
+   "y": -5147.902,
+   "z": 79.166,
+   "o": 2.57436,
+   "q": [
+    0.0,
+    0.0,
+    0.96005,
+    0.279829
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700180,
+   "model": "azrelfruin01.m2",
+   "x": 3554.718,
+   "y": -5151.105,
+   "z": 79.375,
+   "o": 5.83231,
+   "q": [
+    0.0,
+    -0.0,
+    -0.223533,
+    0.974696
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700181,
+   "model": "azrelfruin08.m2",
+   "x": 3628.346,
+   "y": -5182.579,
+   "z": 79.658,
+   "o": 3.14159,
+   "q": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700181,
+   "model": "azrelfruin08.m2",
+   "x": 3450.316,
+   "y": -5239.06,
+   "z": 83.584,
+   "o": 3.82227,
+   "q": [
+    0.0,
+    0.0,
+    0.942641,
+    -0.333807
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700182,
+   "model": "azrelfruin10.m2",
+   "x": 3474.073,
+   "y": -5183.077,
+   "z": 80.5,
+   "o": 3.76118,
+   "q": [
+    0.0,
+    0.0,
+    0.952396,
+    -0.304864
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700183,
+   "model": "statuenepriestess.m2",
+   "x": 3547.907,
+   "y": -5357.911,
+   "z": 103.97,
+   "o": 1.58825,
+   "q": [
+    0.0,
+    -0.0,
+    0.713251,
+    0.700909
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700184,
+   "model": "nightelfcart.m2",
+   "x": 3554.203,
+   "y": -5168.038,
+   "z": 81.071,
+   "o": 5.29417,
+   "q": [
+    0.0,
+    -0.0,
+    -0.4746,
+    0.880201
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700184,
+   "model": "nightelfcart.m2",
+   "x": 3635.363,
+   "y": -5170.57,
+   "z": 80.068,
+   "o": 2.42019,
+   "q": [
+    0.0,
+    0.0,
+    0.935649,
+    0.352931
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700184,
+   "model": "nightelfcart.m2",
+   "x": 3487.771,
+   "y": -5173.247,
+   "z": 82.376,
+   "o": 0.31289,
+   "q": [
+    0.045953,
+    -0.007278,
+    0.156266,
+    0.986619
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700185,
+   "model": "nightelfwagon.m2",
+   "x": 3506.109,
+   "y": -5148.886,
+   "z": 81.779,
+   "o": 0.13213,
+   "q": [
+    -0.013527,
+    0.08471,
+    0.066449,
+    0.994095
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700185,
+   "model": "nightelfwagon.m2",
+   "x": 3638.474,
+   "y": -5175.46,
+   "z": 79.646,
+   "o": 4.87529,
+   "q": [
+    0.0,
+    -0.0,
+    -0.647233,
+    0.762292
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700185,
+   "model": "nightelfwagon.m2",
+   "x": 3521.785,
+   "y": -5181.683,
+   "z": 82.294,
+   "o": 1.06297,
+   "q": [
+    -0.050106,
+    0.069629,
+    0.50553,
+    0.858534
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700185,
+   "model": "nightelfwagon.m2",
+   "x": 3459.52,
+   "y": -5194.031,
+   "z": 81.477,
+   "o": 5.54433,
+   "q": [
+    0.0,
+    -0.0,
+    -0.361082,
+    0.932534
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700186,
+   "model": "neshrine.m2",
+   "x": 3577.876,
+   "y": -5205.837,
+   "z": 85.189,
+   "o": 4.92765,
+   "q": [
+    0.0,
+    -0.0,
+    -0.627057,
+    0.778973
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700187,
+   "model": "azrclassicalelfruin01.wmo",
+   "x": 3577.484,
+   "y": -5206.812,
+   "z": 72.405,
+   "o": 1.73369,
+   "q": [
+    0.0,
+    -0.0,
+    0.762292,
+    0.647234
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700188,
+   "model": "azrclassicalelfruin05.wmo",
+   "x": 3431.142,
+   "y": -5192.419,
+   "z": 80.623,
+   "o": 2.20784,
+   "q": [
+    0.009851,
+    0.029233,
+    0.892494,
+    0.450003
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700189,
+   "model": "dsnightelfguardtower.wmo",
+   "x": 3517.118,
+   "y": -5202.134,
+   "z": 71.312,
+   "o": 4.04335,
+   "q": [
+    0.0,
+    0.0,
+    0.900065,
+    -0.435755
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700189,
+   "model": "dsnightelfguardtower.wmo",
+   "x": 3631.566,
+   "y": -5206.962,
+   "z": 46.367,
+   "o": 3.25795,
+   "q": [
+    0.0,
+    0.0,
+    0.998308,
+    -0.058145
+   ]
+  },
+  {
+   "where": "memory",
+   "entry": 9700190,
+   "model": "nightelfpvpguardtower.wmo",
+   "x": 3473.229,
+   "y": -5169.671,
+   "z": 44.911,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  },
+  {
+   "where": "mojache",
+   "entry": 9700191,
+   "model": "be_scryingorb.m2",
+   "x": -4352.363,
+   "y": 259.512,
+   "z": 26.295,
+   "o": 3.56047,
+   "q": [
+    0.0,
+    0.0,
+    0.978148,
+    -0.207912
+   ]
+  },
+  {
+   "where": "mojache",
+   "entry": 9700192,
+   "model": "be_crate01.m2",
+   "x": -4350.419,
+   "y": 258.071,
+   "z": 26.349,
+   "o": 4.54949,
+   "q": [
+    0.0,
+    -0.0,
+    -0.762292,
+    0.647233
+   ]
+  },
+  {
+   "where": "mojache",
+   "entry": 9700193,
+   "model": "be_book_large01.m2",
+   "x": -4351.197,
+   "y": 257.987,
+   "z": 26.7,
+   "o": 4.56694,
+   "q": [
+    0.456939,
+    -0.528746,
+    0.541196,
+    -0.467698
+   ]
+  },
+  {
+   "where": "mojache",
+   "entry": 9700193,
+   "model": "be_book_large01.m2",
+   "x": -4350.88,
+   "y": 258.028,
+   "z": 26.648,
+   "o": 4.55802,
+   "q": [
+    -0.372824,
+    0.469999,
+    -0.59654,
+    0.533145
+   ]
+  },
+  {
+   "where": "mojache",
+   "entry": 9700194,
+   "model": "inscription_scroll_boxup.m2",
+   "x": -4350.122,
+   "y": 258.063,
+   "z": 26.328,
+   "o": 4.56113,
+   "q": [
+    0.0,
+    -0.0,
+    -0.758514,
+    0.651657
+   ]
+  },
+  {
+   "where": "mojache",
+   "entry": 9700195,
+   "model": "taurensack02.m2",
+   "x": -4351.743,
+   "y": 258.938,
+   "z": 26.115,
+   "o": 4.71239,
+   "q": [
+    0.0,
+    -0.0,
+    -0.707107,
+    0.707107
+   ]
+  }
+ ]
+}

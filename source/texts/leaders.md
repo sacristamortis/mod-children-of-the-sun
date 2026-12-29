@@ -1,41 +1,37 @@
-# New words for quests of Blizzard's (1.7.0)
+# New words for quests of Blizzard's
 The three leaders for the other Horde races (the blood elves' own three, 9328, 9621 and 9626, stay as they are), and Balandar's own quest. Tasks, items and rewards stay.
 
 ## 9811. Friend of the Sin'dorei
 **O**
-Half the magisters in Silvermoon would love to carry this head to the Regent Lord, and I've had three letters about it since this morning. I'm giving it to you, $N, because none of them went into that tower. You did, and this isn't even your land.
+The head of Dar'Khan Drathir must be presented to the Regent Lord, and three magisters have already volunteered for the honor. None of them entered that tower. You did, $N, and this is not even your own country.
 
-Take it to Lor'themar Theron in Silvermoon City. Use the front gate, and don't hurry. I'd like our people to look up from their wine and see who killed Dar'Khan Drathir.
+Carry it to Lor'themar Theron in Silvermoon City. Enter by the front gate, in full view of the court. Our people pride themselves upon recognizing merit, wherever it is found. Let them look upon the one who killed the greatest traitor in our history.
 
 **R**
 <Lor'themar looks at the head for a long time, and then at you.>
 
-He had our king's trust, and he sold us. I've imagined this moment very often, and I always thought that it would be one of our own standing here.
+He had the trust of our king, and he sold an entire people for it. Justice has been long in coming to Quel'Thalas, and I had expected it to wear our colors.
 
-I'm glad that it's you, $N. There are people at this court who will find that hard to bear, and I look forward to telling them.
+It came from you, $N, and I count that as our good fortune. There are those at this court who will find it difficult to accept. They are welcome to explain to me which of them would have done better.
 
 ## 9812. A Voice for Quel'Thalas
 **O**
-You've already done more for Quel'Thalas than I had any right to expect, $N, so it embarrasses me to ask for one thing more. The Warchief is still deciding whether we're worth having, and whatever I tell him will sound like an elf praising his own people.
+You have already rendered Quel'Thalas a service that I cannot repay, $N, and I must ask you for another. The Warchief has yet to decide whether he will admit us to the Horde. Whatever my own envoys tell him will sound like elves praising themselves.
 
-It would sound different coming from you. You belong to the Horde, and you've seen what the Scourge did here and how we fight, so he'll believe you where he would only be polite to one of my magisters.
-
-I want you to speak for us. Take this letter to Lady Sylvanas in the Undercity, because she can get you in front of Thrall. When he asks about us, tell him the truth, including the parts I'd rather you left out.
+Your word carries more weight. You belong to the Horde, and you have seen both what the Scourge has done to this land and how we fight for it. Take this letter to Lady Sylvanas in the Undercity, who can gain you an audience with Thrall. Speak for us there. Tell him the truth, including the part of it that does not flatter us.
 
 **R**
 <Sylvanas breaks the seal and reads standing.>
 
-So he is sending you to speak for them. That was brave of him, since there are people in Silvermoon who will never forgive him for it.
+So Lor'themar sends an outsider to speak for Quel'Thalas. That is bolder than anything I expected of him.
 
-I know the sin'dorei, $N. They would sooner starve than ask a stranger for help, and now they have asked you. I would be careful with that.
+I know the sin'dorei, $N. They would sooner starve than ask a stranger for help. If they have asked you, their need is greater than this letter admits, and so is their regard for you. Do not waste either.
 
 ## 9813. Before the Warchief
 **O**
-I've put my seal beside Lor'themar's, and it will get you past the guards at Grommash Hold. After that, it's up to you.
+My seal now stands beside Lor'themar's, and it will take you past the guards at Grommash Hold. What follows depends upon you.
 
-Thrall doesn't care much for letters. He'll put this one aside and ask you what you saw, so tell him, and start with the hunger. If he hears about that from somebody else later on, he'll never trust them again.
-
-I've spent a good deal of time talking him into this, $N, so don't make me look foolish. The zeppelin to Durotar leaves from the tower northwest of the city.
+Thrall has little patience for letters. He will ask you what you saw, so tell him, and begin with their hunger for magic. Should he learn of it later from somebody else, he will never trust them again. I have spoken for the sin'dorei myself, $N, and my name is not lent lightly. The zeppelin to Durotar leaves from the tower northwest of the city.
 
 **R**
 <Thrall lays the letter aside, half read, and listens until you have finished.>
@@ -46,13 +42,13 @@ They will stand with us. Let their ambassador know that the Horde has heard her 
 
 ## 9437. Twilight of the Dawn Runner
 **O**
-Welcome to Brackenwall, $r. My ship, the Dawn Runner, was carrying food and medicine to this village when she ran aground on the coast. Soldiers from Theramore plundered the wreck, and they took my first mate Ithania along with the cargo.
+Welcome to Brackenwall, $r. My ship, the Dawn Runner, ran aground on this coast with food and medicine for the village. Soldiers from Theramore plundered the wreck, and they have taken my first mate, Ithania, along with the cargo.
 
-The ogres took me in without a single question, and now they want to storm the tower for me. I would rather not repay their kindness by starting a war at their gates. If you could slip into North Point Tower, to the northeast, you might bring back Ithania and what remains of my cargo before anyone sounds the alarm.
+The ogres have offered to storm the tower on my behalf. It is a noble offer, and it would bring all of Theramore down upon their heads. One capable person can settle the matter without a war. Enter North Point Tower, to the northeast, $c. Free Ithania, and recover what remains of my cargo before anyone sounds the alarm.
 
-**P** Have you found Ithania? The ogres ask me every hour whether it's time to march yet.
+**P** Have you found Ithania? The ogres are eager to march, $c, and I would prefer them to stay here.
 
 **R**
-Ithania has told me what you did for her, $N, and I am in your debt. The medicine you saved is already being handed out, although I had to explain to one of the ogres that he isn't supposed to eat the bottle.
+Ithania is safe, and she speaks of you in the highest terms. The medicine is being distributed at this very moment.
 
-Silvermoon expects me to sail home as soon as the ship is repaired. I believe I'll stay a little longer, since these people have been asking for help for years and nobody has ever sent them any.
+Silvermoon expects me to sail home as soon as the ship has been repaired. I shall remain. These ogres have guarded the border of the Horde for years without aid from anyone, $N. Such loyalty has earned them an advocate, and they will find that they have acquired a good one.

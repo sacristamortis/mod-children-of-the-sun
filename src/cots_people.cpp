@@ -2,6 +2,8 @@
 #include "cots_act_two.h"
 #include "cots_dire_maul.h"
 #include "cots_azshara.h"
+#include "cots_scythe.h"
+#include "cots_eldrethalas.h"
 #include "cots_helper.h"
 #include "GameObjectAI.h"
 #include "GameTime.h"
@@ -20,15 +22,16 @@ struct Standing : public ScriptedAI
     void MoveInLineOfSight(Unit*) override { }
     void DamageTaken(Unit*, uint32& damage, DamageEffectType, SpellSchoolMask) override { damage = 0; }
     void UpdateAI(uint32) override { }
-    bool CanBeSeen(Player const* p) override { return Cots::SeenTwo(p, me->GetEntry()) && Cots::SeenDireMaul(p, me->GetEntry()) && Cots::SeenAzshara(p, me->GetEntry()); }      // some of them are elsewhere while a quest is under way
+    bool CanBeSeen(Player const* p) override { return Cots::SeenTwo(p, me->GetEntry()) && Cots::SeenDireMaul(p, me->GetEntry()) && Cots::SeenAzshara(p, me->GetEntry()) && Cots::SeenScythe(p, me->GetEntry()); }      // some of them are elsewhere while a quest is under way
 };
 class cots_person : public CreatureScript
 {
 public:
     cots_person() : CreatureScript("cots_person") { }
-    bool OnGossipHello(Player* p, Creature* c) override { return Cots::Click(p, c) || Cots::ClickTwo(p, c) || Cots::ClickAzshara(p, c); }
+    bool OnGossipHello(Player* p, Creature* c) override { return Cots::Click(p, c) || Cots::ClickTwo(p, c) || Cots::ClickAzshara(p, c) || Cots::ClickScythe(p, c) || Cots::ClickEvening(p, c); }
     bool OnGossipSelect(Player* p, Creature* c, uint32, uint32 action) override
     {
+        if (Cots::SelectScythe(p, c, action) || Cots::SelectEvening(p, c, action)) return true;
         if (c->GetEntry() != Cots::MirvedaRuins || action != 9700069) return false;
         p->PlayerTalkClass->SendCloseGossip(); Cots::DreamBegins(p);
         return true;
@@ -40,7 +43,7 @@ public:
 // comes too close. What they do to an enemy counts as the player's own work: he keeps his experience, his loot and Blizzard's quest items.
 struct Companion : public Cots::Helper::AI
 {
-    Companion(Creature* c) : Cots::Helper::AI(c), archer(c->GetEntry() == Cots::ValannaBeside || c->GetEntry() == Cots::ValannaCanyon || c->GetEntry() == Cots::ValannaWaits || c->GetEntry() == Cots::ValannaRidge), blade(c->GetEntry() == Cots::ZentariBeside || c->GetEntry() == Cots::SarophasLedge) { reach = 0.0f; }      // they never pick a fight of their own
+    Companion(Creature* c) : Cots::Helper::AI(c), archer(c->GetEntry() == Cots::ValannaBeside || c->GetEntry() == Cots::ValannaCanyon || c->GetEntry() == Cots::ValannaWaits || c->GetEntry() == Cots::ValannaRidge), blade(c->GetEntry() == Cots::ZentariBeside || c->GetEntry() == Cots::SarophasLedge || c->GetEntry() == Cots::CyssaGate) { reach = 0.0f; }      // they never pick a fight of their own
     bool const archer, blade;      // with a bow, or at close quarters; otherwise with fire
     uint32 shot = 500;
     static constexpr float Far = 22.0f;
@@ -221,6 +224,8 @@ class cots_companion : public CreatureScript
 {
 public:
     cots_companion() : CreatureScript("cots_companion") { }
+    bool OnGossipHello(Player* p, Creature* c) override { return Cots::ClickScythe(p, c); }
+    bool OnGossipSelect(Player* p, Creature* c, uint32, uint32 action) override { return Cots::SelectScythe(p, c, action); }
     CreatureAI* GetAI(Creature* c) const override { return new Companion(c); }
 };
 }

@@ -98,22 +98,22 @@ Actor const Actors[SlotCount] = {
     { GuardianSoldier, { 530, 6586.0f, -6412.0f, 31.14f, 3.8f }, 0, 0, WarInside } };
 
 // ---- lines
-constexpr Line AtTheMouth[] = { { SlotCanyonValanna, 0, 0, Says, "There you are. She has already tried to go in twice." } };
+constexpr Line AtTheMouth[] = { { SlotCanyonValanna, 0, 0, Says, "There you are, $N. I have had to hold her back twice already." } };
 constexpr Line Behind[] = { { SlotCanyonValanna, 0, 0, Says, "On the left! Behind the smoke!" } };
 constexpr Line WhereHeFell[] = {
     { SlotOldGrunt, 1500, EMOTE_ONESHOT_EXCLAMATION, Says, "Watch your feet, elves! Hellscream died on this ground. Here you kneel, or you stand back." },
-    { SlotCanyonMirveda, 6500, EMOTE_ONESHOT_TALK, Says, "Forgive us. I had a question about the ground." },
+    { SlotCanyonMirveda, 6500, EMOTE_ONESHOT_TALK, Says, "Forgive us, warrior. I came to examine the soil." },
     { SlotOldGrunt, 4500, EMOTE_ONESHOT_TALK, Says, "Bah! It's ash, and it's been ash since the day he fell. What do you want with it?" },
-    { SlotCanyonValanna, 5500, EMOTE_ONESHOT_QUESTION, Says, "How many warriors did he take in with him?" },
+    { SlotCanyonValanna, 5500, EMOTE_ONESHOT_QUESTION, Says, "How many warriors did he take with him?" },
     { SlotOldGrunt, 4500, EMOTE_ONESHOT_TALK, Says, "Hah! Only Thrall, and the pit lord threw him down like a whelp! That demon thought he owned us all. So Grom took his axe and charged him alone." },
     { SlotCanyonValanna, 8500, 0, Says, "Your chieftain went first." },
     { SlotOldGrunt, 3500, EMOTE_ONESHOT_QUESTION, Says, "Where else does a chieftain go?" },
-    { SlotCanyonValanna, 4500, EMOTE_ONESHOT_NO, Says, "Ours send somebody." },
+    { SlotCanyonValanna, 4500, EMOTE_ONESHOT_NO, Says, "Our officers send others." },
     { SlotOldGrunt, 4500, EMOTE_ONESHOT_TALK, Says, "Hrm. Then you've had bad chieftains, ranger." },
-    { SlotCanyonValanna, 5000, 0, Does, "Valanna doesn't answer. After a while she kneels." } };
+    { SlotCanyonValanna, 5000, 0, Does, "Valanna gives no answer. After a while she kneels." } };
 constexpr Line Unscientific[] = {
     { SpawnOf + SpawnValannaPost, 2500, EMOTE_ONESHOT_KNEEL, Does, "Valanna scrapes a hollow in the mud with the tip of an arrow, drops something in, and covers it again." },
-    { SpawnOf + SpawnMirvedaPost, 5500, 0, Says, "What are you doing?" },
+    { SpawnOf + SpawnMirvedaPost, 5750, 0, Says, "What are you doing?" },
     { SpawnOf + SpawnValannaPost, 3000, EMOTE_ONESHOT_TALK, Says, "Something unscientific." } };
 constexpr Line FromAbove[] = { { Eyes, 500, 0, Does, "Below you lies Forest Song. Tall strangers with hooves are at work among the night elves, and crystals glow between the trees." } };
 constexpr Line Moss[] = {
@@ -123,26 +123,26 @@ constexpr Line Moss[] = {
 constexpr Line GoodEvening[] = { { SpawnOf + QuartermasterSpawn, 0, EMOTE_ONESHOT_TALK, Says, "Ah, friend! Is it \"good evening\" or \"good night\" at this hour? I never know." } };
 constexpr Line InTheBush[] = { { SlotZentari, 500, 0, Says, "Da ranger send ya? Hah! And me tinkin' nobody be comin'. Stay low, mon. Dey be watchin' da trees. Dey never be watchin' da ground." } };
 constexpr Line OneOfUs[] = {
-    { SlotValannaWaits, 2000, EMOTE_ONESHOT_QUESTION, Says, "Why in the world did you do that?" },
+    { SlotValannaWaits, 2000, EMOTE_ONESHOT_QUESTION, Says, "That spear was meant for me. Why, troll?" },
     { SlotZentari, 4500, 0, Says, "Ya be Horde now, ain't ya? Den ya be one of us, mon. We don't be leavin' our own." } };
 constexpr Line TheCount[] = {
     { SpawnOf + SpawnValannaJungle, 1500, EMOTE_ONESHOT_TALK, Says, "Twenty-six." },
     { SpawnOf + NemethSpawn, 3500, 0, Does, "Nemeth looks down at the claws on his string. He closes his hand around the last two, and lets them drop into the grass behind him." },
-    { SpawnOf + NemethSpawn, 6500, EMOTE_ONESHOT_TALK, Says, "Twenty-five." } };
-constexpr Line WretchedLiar[] = { { SpawnOf + SpawnValannaJungle, 3500, EMOTE_ONESHOT_LAUGH, Says, "You're a wretched liar, Nemeth.", SpawnOf + NemethSpawn } };
+    { SpawnOf + NemethSpawn, 7000, EMOTE_ONESHOT_TALK, Says, "Twenty-five." } };
+constexpr Line WretchedLiar[] = { { SpawnOf + SpawnValannaJungle, 3500, EMOTE_ONESHOT_LAUGH, Says, "You are a wretched liar, Nemeth.", SpawnOf + NemethSpawn } };
 constexpr Line OverTheMarsh[][1] = {
     { { Eyes, 500, 0, Does, "Two sentries are sharing a loaf of bread. One of them is nearly asleep." } },
     { { Eyes, 500, 0, Does, "No banner, and no patrol. But the mud is full of boot prints, and every one of them points west." } },
     { { Eyes, 500, 0, Does, "Across the water stand the walls of Theramore. From up here one could count the masts in the harbor." } } };
 constexpr Line AWorkingMind[] = {
-    { SpawnOf + SpawnCaelynnKargath, 3000, EMOTE_ONESHOT_TALK, Says, "If the advisor has finished furnishing, I could use somebody with two hands and a working mind." },
-    { SpawnOf + SarophasSpawn, 6000, EMOTE_ONESHOT_TALK, Says, "She means you. I believe." } };
-constexpr Line TheLeftSide[] = { { SlotLedge, 0, 0, Says, "Kindly take the left side! I've been at this for an hour. I'm beginning to sweat!" } };
+    { SpawnOf + SpawnCaelynnKargath, 3000, EMOTE_ONESHOT_TALK, Says, "If the advisor has finished decorating, I have work for a person of ability." },
+    { SpawnOf + SarophasSpawn, 6000, EMOTE_ONESHOT_TALK, Says, "She means you. One assumes." } };
+constexpr Line TheLeftSide[] = { { SlotLedge, 0, 0, Says, "Take the left side, if you please! I have been at this for an hour, and I refuse to be seen sweating!" } };
 constexpr Line TheWord[] = {
     { SpawnOf + SpawnCaelynnGorge, 1500, EMOTE_ONESHOT_SPELL_CAST, Does, "Caelynn bends over a bowl of ash and speaks a single word. The air smells of rain. Nothing else happens." },
-    { SpawnOf + SpawnCaelynnGorge, 7000, EMOTE_ONESHOT_TALK, Says, "I owe you the truth. I knew that it wouldn't answer to me. I hoped that it would answer to you." },
-    { SpawnOf + SpawnMirvedaGorge, 6500, 0, Says, "Why to me, of all people?" },
-    { SpawnOf + SpawnCaelynnGorge, 4500, EMOTE_ONESHOT_TALK, Says, "You've asked more often than anyone." } };
+    { SpawnOf + SpawnCaelynnGorge, 7000, EMOTE_ONESHOT_TALK, Says, "It would not answer to me. I had hoped that it might answer to you." },
+    { SpawnOf + SpawnMirvedaGorge, 6500, 0, Says, "To me? You outrank me in every respect, Magistrix." },
+    { SpawnOf + SpawnCaelynnGorge, 4500, EMOTE_ONESHOT_TALK, Says, "In every respect but one. You have never accepted a refusal." } };
 constexpr Line InTheReeds[] = {
     { SpawnOf + AvuunSpawn, 1500, EMOTE_ONESHOT_TALK, Says, "You should have sent word that you lived." },
     { SpawnOf + MagtoorSpawn, 5000, EMOTE_ONESHOT_TALK, Says, "To whom? We believed that you were the dead ones." },

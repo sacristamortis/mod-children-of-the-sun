@@ -46,11 +46,11 @@ SIZE={9700263:.5}         # the game draws this one at twice the size of the mod
 BOW,STAFF=(12890,0,5262),(12328,0,0)
 EQUIP={**{n:BOW for n in (9700211,9700214,9700217,9700223,9700283)},**{n:STAFF for n in (9700212,9700215,9700216,9700222)},**{n:(0,0,21550) for n in (9700213,9700218,9700224)},9700228:(27405,27406,0),9700225:(24320,0,0),9700221:(29403,27406,0),9700229:(11343,0,0),9700219:(11343,0,0),9700227:(3364,0,0),
  9700250:(17382,0,5258),9700255:(5598,0,0),9700256:(5598,0,5258),9700253:STAFF,9700254:STAFF,9700260:(2809,0,0),9700276:(5598,0,0),9700234:(5598,0,0),9700235:(5598,0,0),9700236:(5598,0,0),9700280:(5598,0,0)}
-SPAWNS={9700021:(9700211,1,3605.1626,-4399.734,116.277596,3.3296902,120,None),9700022:(9700212,1,3603.7021,-4397.9585,116.302635,4.099381,120,(1,0)),9700023:(9700213,1,3599.2234,-4398.967,115.70394,5.9882646,120,None),
+SPAWNS={9700021:(9700211,1,3566.518,-4402.985,111.65426,.24544126,120,None),9700022:(9700212,1,3568.3499,-4395.4634,112.16447,3.1506293,120,(0,133)),9700023:(9700213,1,3566.9165,-4399.5474,112.06473,6.1155014,120,None),
  9700024:(9700219,1,5060.0,-524.0,313.3,3.93,300,None),9700025:(9700233,1,6461.7925,-4247.566,665.67285,.36247277,300,None)}
 # objects: the dome, the rocks at the temple door, the portal (Darnassus), the four tablets, the light in the council, the runes of the wizards
 OBJECTS=[(9700156,5,7203,'The Barrier of Eldarath',1,{}),(9700157,0,2230,'Fallen Rocks',1,{}),(9700158,5,4393,'Portal',1,{}),(9700159,5,2651,"Tablet of Beth'Amara",1,{}),(9700160,5,2652,"Tablet of Jin'yael",1,{}),(9700161,5,2653,'Tablet of Markri',1,{}),(9700162,5,2654,"Tablet of Sael'hai",1,{}),(9700163,5,343,'Rune of the Barrier',2.5,{}),(9700164,5,342,'Rune of the Barrier',1.5,{}),(9700165,5,7284,'One Blade of Grass',.18,{})]
-READY="They're waiting, $c. Tell me when you're ready."
-READY2="They're coming, $c! Tell me when you're ready."
-WORDS="We're ready when you are, $n. Speak the words."
+READY="They are waiting, $c. Tell me when you are ready."
+READY2="They are coming, $c! Tell me when you are ready."
+WORDS="We are ready, $n. Speak the words."
 SPARE_GUIDS={6506:17098,29251:4198,35886:8379}

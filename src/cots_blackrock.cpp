@@ -70,22 +70,22 @@ void HeGoes(Player* p, State& s) { Vanish(p, s.mathredis); }
 constexpr Line TheFirstChapter[] = {
     { Nobody, Nobody, 1500, 0, Does, nullptr, HeComes },
     { MathredisHere, Lothos, 5500, EMOTE_ONESHOT_EXCLAMATION, Says, "You have it? Lothos, you have it!" },
-    { Lothos, MathredisHere, 0, EMOTE_ONESHOT_TALK, Says, "$N has it. I'm only holding it." },
+    { Lothos, MathredisHere, 0, EMOTE_ONESHOT_TALK, Says, "$N recovered it. I merely hold it for you." },
     { MathredisHere, Nobody, 0, 0, Does, "Mathredis takes the chapter. His hands are shaking.", HeReads },
-    { MathredisHere, Nobody, 5000, EMOTE_ONESHOT_TALK, Says, "That's his writing. He never could draw a straight margin." },
-    { Lothos, MathredisHere, 0, EMOTE_ONESHOT_YES, Says, "Read it. We'll wait." },
+    { MathredisHere, Nobody, 5000, EMOTE_ONESHOT_TALK, Says, "His hand, beyond any doubt. He never could draw a straight margin." },
+    { Lothos, MathredisHere, 0, EMOTE_ONESHOT_YES, Says, "Read it. We are in no hurry." },
     { MathredisHere, Nobody, 3500, 0, Does, "He reads. For a while nobody speaks." },
-    { MathredisHere, Lothos, 8000, EMOTE_ONESHOT_EXCLAMATION, Says, "I had the whole beginning wrong! I'll have to start again!" },
-    { Lothos, Him, 0, EMOTE_ONESHOT_LAUGH, Says, "He's delighted, $N. This is what it looks like." },
+    { MathredisHere, Lothos, 8000, EMOTE_ONESHOT_EXCLAMATION, Says, "I had the entire opening wrong! All of it must be written again!" },
+    { Lothos, Him, 0, EMOTE_ONESHOT_LAUGH, Says, "He is overjoyed, $N. One learns to recognize it." },
     { MathredisHere, Lothos, 0, EMOTE_ONESHOT_TALK, Says, "I can hear you." },
-    { MathredisHere, Him, 3500, EMOTE_ONESHOT_BOW, Says, "Thank you, $N." },
+    { MathredisHere, Him, 3500, EMOTE_ONESHOT_BOW, Says, "Well done, $N. I do not say that often." },
     { Nobody, Nobody, 4500, 0, Does, nullptr, HeGoes } };
 
 // ---- 123: she has heard every word
 constexpr Line TheCradleSong[] = {
     { Sylvanas, Nobody, 2500, 0, Does, "Lady Sylvanas is humming, very softly. It's a cradle song." },
     { Sylvanas, Nobody, 8000, 0, Does, "After the second verse she breaks off." },
-    { Sunsorrow, Him, 4500, EMOTE_ONESHOT_TALK, Says, "Go, $N. Go now, please." } };
+    { Sunsorrow, Him, 4500, EMOTE_ONESHOT_TALK, Says, "Leave us, $N. At once, if you please." } };
 
 // ---- 121: the libram
 void Unlight(Player* p, State& s) { if (s.light && p->IsInWorld()) if (GameObject* g = ObjectAccessor::GetGameObject(*p, s.light)) g->Delete(); s.light.Clear(); }
@@ -111,26 +111,26 @@ void ToTheCliff(Player* p, State& s)
     if (Creature* c = Find(p, s.lothos)) { Cots::Route::Hold(c); c->m_Events.AddEventAtOffset([c, sit] { Cots::Route::Go(c, ToTheEdge, false, sit); }, 1200ms); }
 }
 constexpr Line TheLibram[] = {
-    { Mathredis, Him, 1000, EMOTE_ONESHOT_TALK, Says, "Stay where I can see you." },
+    { Mathredis, Him, 1000, EMOTE_ONESHOT_TALK, Says, "Stand where I can see you, $N." },
     { Mathredis, Nobody, 3500, 0, Does, "Mathredis opens the libram. The page begins to shine.", HeOpensIt },
     { Mathredis, Nobody, 5500, 0, Does, "His eyes find the first word. His lips move." },
     { Mathredis, Nobody, 5000, 0, Does, "His hands have stopped shaking." },
-    { Mathredis, Nobody, 5000, 0, Says, "Oh. It's quiet." },
+    { Mathredis, Nobody, 5000, 0, Says, "So this is what it is like." },
     { Mathredis, Nobody, 6500, 0, Does, "He closes the book.", HeClosesIt },
-    { Mathredis, Him, 4000, EMOTE_ONESHOT_YES, Says, "I've read one word, $N. It works." },
-    { Mathredis, Him, 5000, EMOTE_ONESHOT_TALK, Says, "There's a healer in Silvermoon who sits up with the children at night. She'll know which of them needs it most." },
-    { Mathredis, Him, 0, EMOTE_ONESHOT_NO, Says, "She mustn't find out who sent it. She'd only want another." },
+    { Mathredis, Him, 4000, EMOTE_ONESHOT_YES, Says, "A single word, $N, and it works. My master was right." },
+    { Mathredis, Him, 5000, EMOTE_ONESHOT_TALK, Says, "There is a healer in Silvermoon who tends the children. This hunger is cruelest to them. She will know which of them needs it most." },
+    { Mathredis, Him, 0, EMOTE_ONESHOT_NO, Says, "She must never learn who sent it. There can only be one of these." },
     { Mathredis, Nobody, 0, 0, Does, "He wraps the libram in what's left of the hide, and ties a string around it.", HeTiesIt },
-    { LothosHere, Mathredis, 9500, EMOTE_ONESHOT_QUESTION, Says, "Well? Did it work?", HeIsDone },
+    { LothosHere, Mathredis, 9500, EMOTE_ONESHOT_QUESTION, Says, "Well? Does it work?", HeIsDone },
     { Mathredis, LothosHere, 0, EMOTE_ONESHOT_YES, Says, "Yes." },
-    { LothosHere, Mathredis, 3000, EMOTE_ONESHOT_TALK, Says, "You look just the same." },
+    { LothosHere, Mathredis, 3000, EMOTE_ONESHOT_TALK, Says, "You look exactly the same." },
     { Mathredis, LothosHere, 3500, EMOTE_ONESHOT_TALK, Says, "I closed it." },
     { LothosHere, Nobody, 4000, 0, Does, "Lothos looks at the parcel. He asks no more questions." },
-    { LothosHere, Mathredis, 5000, EMOTE_ONESHOT_TALK, Says, "I've brought bread." },
+    { LothosHere, Mathredis, 5000, EMOTE_ONESHOT_TALK, Says, "I have brought bread." },
     { Mathredis, Nobody, 3500, EMOTE_ONESHOT_EAT, Does, "Mathredis bites into it, and chews for a long time.", HeEats },
-    { Mathredis, LothosHere, 6500, EMOTE_ONESHOT_NO, Says, "That's dreadful." },
+    { Mathredis, LothosHere, 6500, EMOTE_ONESHOT_NO, Says, "That is dreadful." },
     { Mathredis, LothosHere, 3500, EMOTE_ONESHOT_QUESTION, Says, "Is there any more?" },
-    { LothosHere, Mathredis, 3500, EMOTE_ONESHOT_POINT, Says, "Plenty. Come and sit down. You can see the whole valley from over there." },
+    { LothosHere, Mathredis, 3500, EMOTE_ONESHOT_POINT, Says, "Plenty. Come and sit with me. You have never once looked at this valley." },
     { Nobody, Nobody, 5000, 0, Does, nullptr, ToTheCliff },
     { Nobody, Nobody, 5500, 0, Does, nullptr } };
 // The real Mathredis goes back to his table: on foot if somebody is watching, otherwise at once.

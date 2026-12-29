@@ -1,4 +1,4 @@
-// Children of the Sun, Dire Maul: Cyssa at the garden gate and at the king's body, Lorekeeper Lydros, the steel in Onyxia's fire, and the dawn at the pavilion.
+// Children of the Sun, Dire Maul: Cyssa at the king's body, Lorekeeper Lydros, the steel in Onyxia's fire, and the dawn at the pavilion.
 #include "cots_dire_maul.h"
 #include "cots_common.h"
 #include "AllCreatureScript.h"
@@ -18,14 +18,14 @@ using namespace Cots;
 constexpr uint32 Tick = 500, TeleportFlash = 41232, LairMap = 249, HallsMap = 429;
 constexpr float SeeFar = 110.0f, SeeHigh = 50.0f, AwayFrom = 35.0f;
 constexpr bool Does = true, Says = false;
-constexpr Place Gate{ 1, -3747.1926f, 932.25555f, 161.01866f, 2.8829887f }, LairDoor{ 1, -4710.191f, -3734.9893f, 54.81677f, 0.82581013f };
+constexpr Place LairDoor{ 1, -4710.191f, -3734.9893f, 54.81677f, 0.82581013f };
 constexpr Place Platform{ HallsMap, 790.332f, 484.17572f, 37.318184f, 3.15725f }, HallBelow{ HallsMap, 733.09607f, 482.99582f, 28.182552f, 6.2792077f };
 constexpr Place DawnCyssa{ 1, -4123.7725f, 111.21838f, 75.80008f, 5.800772f }, DawnCaelynn{ 1, -4121.495f, 114.75448f, 75.80008f, 5.6358404f }, DawnNemeth{ 1, -4125.9995f, 106.47586f, 75.80008f, 6.118849f };
 constexpr float TowardDireMaul = 1.17f;
 
 struct State;
 struct Actor { uint32 entry; Place at; uint32 emote; SheathState hands; bool (*wanted)(Player*); };
-enum Slots : uint32 { SlotGate, SlotLair, SlotDawnCyssa, SlotDawnCaelynn, SlotDawnNemeth, ActorCount, SlotCourt = ActorCount, SlotOgres, SlotCount = SlotOgres + 3 };
+enum Slots : uint32 { SlotLair, SlotDawnCyssa, SlotDawnCaelynn, SlotDawnNemeth, ActorCount, SlotCourt = ActorCount, SlotOgres, SlotCount = SlotOgres + 3 };
 constexpr uint32 SpawnOf = 10000000;
 struct Line { uint32 who, wait, emote; bool action; char const* text; void (*also)(Player*, State&) = nullptr; uint32 to = 0; };      // to: whom he speaks to, where it isn't whoever spoke before him
 struct State : DataMap::Base
@@ -44,7 +44,6 @@ uint32 Count(Player* p, uint32 quest, uint32 credit) { return p->GetReqKillOrCas
 
 // ---- who waits where
 Actor const Actors[ActorCount] = {
-    { CyssaGate, Gate, EMOTE_STATE_READY1H, SHEATH_STATE_MELEE, [](Player* p) { return Open(p, TheWildshaper); } },
     { CyssaLair, LairDoor, 0, SHEATH_STATE_UNARMED, [](Player* p) { return Taken(p, DragonfireAndSteel); } },
     { CyssaDawn, DawnCyssa, 0, SHEATH_STATE_MELEE, [](Player* p) { return Taken(p, QuelSerrar); } },
     { CaelynnDawn, DawnCaelynn, 0, SHEATH_STATE_MELEE, [](Player* p) { return Taken(p, QuelSerrar); } },
@@ -334,7 +333,7 @@ void UpdateHut(Player* p, State& s)
     if (web && !s.handedWeb && !s.fresh) Begin(s, DaughterOfQuelThalas);
     s.handedWeb = web;
     struct Leaves { uint32 quest; bool now; };
-    for (Leaves const& l : { Leaves{ TheWildshaper, Open(p, TheWildshaper) && Done(p, FallenGarden) }, Leaves{ DragonfireAndSteel, Open(p, DragonfireAndSteel) }, Leaves{ QuelSerrar, Taken(p, QuelSerrar) } })
+    for (Leaves const& l : { Leaves{ TheWildshaper, Taken(p, TheWildshaper) && Done(p, FallenGarden) }, Leaves{ DragonfireAndSteel, Open(p, DragonfireAndSteel) }, Leaves{ QuelSerrar, Taken(p, QuelSerrar) } })
     {
         if (!l.now) { s.left.erase(l.quest); continue; }
         if (s.left.count(l.quest)) continue;

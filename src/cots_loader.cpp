@@ -8,6 +8,8 @@ void AddSC_cots_dire_maul();
 void AddSC_cots_brackenwall();
 void AddSC_cots_life();
 void AddSC_cots_blackrock();
+void AddSC_cots_scythe();
+void AddSC_cots_eldrethalas();
 void Addmod_children_of_the_sunScripts()
 {
     AddSC_cots_core();
@@ -20,4 +22,6 @@ void Addmod_children_of_the_sunScripts()
     AddSC_cots_brackenwall();
     AddSC_cots_life();
     AddSC_cots_blackrock();
+    AddSC_cots_scythe();
+    AddSC_cots_eldrethalas();
 }

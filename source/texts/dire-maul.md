@@ -1,4 +1,4 @@
-# Dire Maul: the texts exactly as they are in the game (1.7.0)
+# Dire Maul: the texts exactly as they are in the game
 
 ## 152. In Better Hands
 **O**
@@ -19,7 +19,7 @@ What troubles me even more is the magic itself. I had expected a faded residue, 
 
 ## 153. The One Who Left
 **O**
-An elf is living in the ruins of the Lariss Pavilion, northeast of this village. Nemeth has watched him for two days. He carries no weapon, he lights no fire, and the cut of his robe is one that I know only from the statues of the old empire. I can think of just one place that he could have come from.
+An elf is living in the ruins of the Lariss Pavilion, northeast of this village. He carries no weapon, he lights no fire, and the cut of his robe is one that I know only from the statues of the old empire. There is just one place that he could have come from.
 
 If I'm right, $c, he can tell us in an hour what might otherwise take us a year. Go to him alone, or he will be gone before you have said a word. Offer him your help before you ask for his, and mention the prince's message only if you must.
 
@@ -51,16 +51,18 @@ All the satyrs in the eastern quarter answer to one master, Alzzin the Wildshape
 
 If nobody stops him, the forest will be next, and after that Mojache. The wards that should have prevented this have not been renewed in an age.
 
-I will hold the entrance while you go down, $N. Alzzin is going to call for help as soon as he is wounded, but do not look back when he does. Nobody will get past me.
+I will hold the gate while you go down, $N. Every satyr in that garden will try to escape through it once Alzzin is dead. None of them may reach the forest. Return to me as quickly as you can.
 
-**P** I shall not leave that entrance until Alzzin is dead.
+**P** They are still coming, $c. Take your place beside me!
 
 **R**
-They came in great numbers when he fell, and the entrance held.
+<Cyssa cleans her blade and looks through the gate into the silent garden.>
 
-The vine will wither without him, although I doubt that anything wholesome can ever grow there again. We have soil of that kind at home, along the path that the Scourge took to the Sunwell. I had not expected to walk on it here, in a city that no enemy ever conquered.
+Not one of them reached the trees. The vine will wither without its master, although I doubt that anything wholesome can ever grow there again.
 
-The prince called to the whole world to come and live with him, $N. I would like to know why there is nobody at his gate.
+An ancient fought at our side today, $N. The satyrs had made a slave of it, and it used its first hour of freedom to defend this gate. I know lords who would have used it otherwise.
+
+The prince invited the whole world to live with him. A man who expects guests posts somebody at his gate. I have searched it from end to end, and nobody ever stood here.
 
 ## 154. What It Costs
 **O**
@@ -79,7 +81,7 @@ I gave up that power in order to feel horror again. Tell your magistrix that I w
 
 So it exists. I had not dared to say that aloud until now.
 
-He had everything that our people long for, and he gave it up for a few decades of mortal life. No scholar may dismiss testimony like that, and I don't intend to. But there are children in Silvermoon who are woken every night by the pain of their hunger, $N, and I cannot go home to them with nothing more than a warning. We will use the key.
+He had everything that our people long for, and he gave it up for a few decades of mortal life. No scholar may dismiss testimony like that, and I do not intend to. But there are children in Silvermoon who are woken every night by the pain of their hunger, $N, and I cannot go home to them with nothing more than a warning. We will use the key.
 
 ## 95. Stolen Instruments
 **O**
@@ -111,7 +113,7 @@ Caelynn is ready to open a portal for me as soon as he is dead, since the tribe 
 **R**
 They are keeping to their law, and the northern quarter will give us no further trouble.
 
-Not one of them mourned him, $N. They stepped over their dead king to kneel before the next. I am sworn to Prince Kael'thas, and that oath would bind me even if he fell. In that hall I saw what obedience looks like when there is no loyalty in it, and I was glad to turn my back on it.
+Not one of them mourned him, $N. They stepped over their dead king to kneel before the next. I am sworn to Prince Kael'thas, and that oath would bind me even if he fell. The Gordok know obedience, and they know nothing of loyalty. That is the difference between a mob and a people.
 
 ## 155. Another Set of Footprints
 **O**
@@ -132,9 +134,9 @@ I had hoped that he had found refuge somewhere else, $N. He must have thought th
 
 ## 91. A Kingdom That Never Fell
 **O**
-"...and nobody dies." I have repeated those words to myself every evening since the council. This morning I went through the western gate, and there I found his people.
+"...and nobody dies." Those were the prince's own words. Behind the western gate I have found his people.
 
-They are ghosts, $N. Hundreds of them are walking through their gardens in full court dress, and I have seen no graves and no trace of a siege, a plague or a famine.
+They are ghosts, $N. Hundreds of them walk through their gardens in full court dress. There are no graves, and there is no trace of a siege, a plague or a famine.
 
 Something kept these people alive for ten thousand years, and then it stopped. The heirlooms that they wear must have absorbed it along with them. If you bring me a dozen, I should be able to tell what it was, and perhaps even when it failed them.
 
@@ -151,37 +153,39 @@ These people died at the height of their strength, all of them within a short sp
 **O**
 There is a library beneath the western gardens that they called the Athenaeum. I got no farther than the door, and I still counted more shelves than Silvermoon ever possessed. If these people kept any record of their remedy, it must be in there.
 
-A spirit bars the way, and the seal on his robe names him Magister Kalendris. He defends that door by seizing the minds of those who come near, an art that the Highborne themselves condemned.
+A spirit bars the way, and the seal on his robe names him Magister Kalendris. He seizes the minds of those who come near, an art that the Highborne themselves condemned.
 
-I would give a great deal to question such a man, $N, but he leaves us no choice. Guard your thoughts, or he will turn your own companions against you.
+I know the ward against it, and you do not. Fight your way to him, $N, and I will come to you through a portal. Guard your thoughts. He will not find it easy to take mine.
 
-**P** Look at me, $N, and tell me your name.
+**P** He still bars the way, $c. I shall be at your side as soon as you reach him.
 
 **R**
-<Caelynn studies your eyes, and nods.>
+<Caelynn holds out her hand and watches it until it no longer trembles.>
 
-Your mind is your own, and I am relieved to see it.
+My ward was flawless, and he walked through it as if I had left the door open. I shall not underestimate the Highborne a second time.
 
-A magister of his rank must have known what killed the people of this city. He stayed at that door all the same, to make certain that nobody would ever find out. Either he was deceived or he approved of it, and I cannot decide which would be worse.
+While he held my mind, I saw into his. There was a hall full of guests, and he stood beside the prince with a list of names. He would have given up the entire library before he let me read it.
+
+You had every chance to strike me down, $N, and every reason. I will remember that you did not.
 
 ## 158. Clean Shot
 **O**
 <Nemeth shows you an arrow with narrow gray fletching.>
 
-I went as far as the western wall this morning to look at the terraces, and this struck the stone beside my head from a distance at which I wouldn't have attempted the shot. Nobody has made arrows of this kind since the time of the old empire.
+This struck the western wall a finger's breadth from my head, from a distance at which I would not have attempted the shot. Nobody has made arrows of this kind since the time of the old empire.
 
-The name on the shaft is Illyanna Ravenoak. She was a ranger of this city, and even in death she keeps watch over its gardens with a bear at her side. I believe that she missed me on purpose, and I don't expect a second warning.
+The name on the shaft is Illyanna Ravenoak. She was a ranger of this city, and even in death she keeps watch over its gardens with a bear at her side. An archer of that skill does not miss. It was a warning, and there will be no second one.
 
-You won't stand a chance at a distance, $c, so get close to her before she can use her bow. Be ready for the animal, too, because it will die sooner than leave her.
+Nobody can match her at a distance, $c, so get close to her before she can use her bow. Be ready for the animal, too, because it will die sooner than leave her.
 
 **P** Stay beneath the arches until you are near her.
 
 **R**
 <Nemeth lays the gray arrow next to one of his own.>
 
-There is hardly any difference between them. We Farstriders like to say that this design is ours, and it seems to be ten thousand years older than we are.
+There is hardly any difference between them. The Farstriders claim this design as their own, and it is ten thousand years older than they are.
 
-She was a ranger just as I am, $N, and she held her post when everything that she had sworn to protect was already dead. If that should ever happen to me, I hope that someone will do for me what you have done for her.
+She held her post when everything that she had sworn to protect was already dead, $N. No ranger of Quel'Thalas has ever been put to such a test. Her watch is over, and nobody can say that she failed in it.
 
 ## 159. The Trees in the Courtyard
 **O**
@@ -198,7 +202,7 @@ I have never raised a weapon against an ancient, $N. This time I see no way arou
 
 That is due to an ancient, whomever he served.
 
-He stood in that courtyard for ten thousand years, $N, and in all that time nobody came to relieve him. I would like to believe that he can rest now.
+He stood in that courtyard for ten thousand years, $N, and in all that time nobody came to relieve him. You have done so. It was an honorable service to an honorable enemy.
 
 ## 160. A Voice in the Courtyard
 **O**
@@ -217,11 +221,30 @@ So you have come to answer his message. I stood beside him when he sent it, and 
 
 I was an arcanist in the queen's service, and I helped to raise these walls. I also know what he had brought behind them. It is alive, just as he is. Hear me to the end, mortal, and then do what none of us had the courage to attempt.
 
+## 181. Enough for Everyone
+**O**
+You have heard the prince's promise, mortal. Now you shall see how he kept it.
+
+The Athenaeum remembers the last evening of my life, and I can open that memory to you. You will stand in it as one of the palace guards. The prince will give you orders, and you will carry them out, exactly as that guard did. Nothing that you do can change what happened.
+
+There will be music, and nobody there will look unhappy. Watch the tables. Tell me when you are ready.
+
+**P** The guests have arrived. Are you ready, mortal?
+
+**R**
+<The music has fallen silent. She stands alone in the empty courtyard.>
+
+That guard was called to the inner hall one year later. I watched another guard lead him there.
+
+Now you know the price of our immortality. The demon from whom we drew it still lies in his prison, and the prince still lives on what is left.
+
+Five pylons hold that prison shut. Destroy their guardians, and then the demon, and then Tortheldrin. It should have been done by one of us, mortal, while we were still alive.
+
 ## 99. Ten Thousand Years
 **O**
 It is over. Where Immol'thar raged against his prison, I now feel only silence.
 
-You have seen how we lived. For ten thousand years we drew our magic from a captive demon and praised our own wisdom for it. In the end the pylons consumed more than he yielded, and there was no longer enough for everyone. Tortheldrin did not release him. He reduced the number of those who had to be sustained, one noble house after another, and I died in my own hall beside my family.
+For ten thousand years we drew our magic from a captive demon and praised our own wisdom for it. You have stood at that feast, and you have led us out of that hall. I need not tell you how it ended.
 
 Nobody ever answered his invitation, and I have been grateful for that ever since. But others are suffering today as we did then, and they will be tempted as we were. Go to your magistrix, $N, and keep nothing from her. Tell her even that it succeeded.
 
@@ -274,9 +297,9 @@ There are drawings of a staff and a bow as well, which were meant for the same f
 
 ## 102. The Lorekeeper
 **O**
-Lorekeeper Lydros has kept the index of the Athenaeum for ten thousand years. His loyalty is to the books, and I believe that he would have served any prince who left them in peace.
+Lorekeeper Lydros has kept the index of the Athenaeum for ten thousand years. Princes may rise and fall, but his duty is to the books.
 
-Return the compendium to him before you ask him for anything. After so long a watch he should see at least one of his books come home. If the steel has survived, he will know where it is.
+Return the compendium to him before you ask him for anything. A watch of such length deserves to see at least one lost volume come home. If the steel has survived, he will know where it is.
 
 Do not threaten him, $N. Enough lives have ended in that city.
 
