@@ -29,11 +29,16 @@ As with **Ashes of Lordaeron**, phased events are present here as well; from sma
 
 To compliment the phased events, and give solo play a viable approach, followers accompany you into dangerous areas and fight by your side. During the fall of Eldarath, you stand against the Burning Legion with its Night Elven defenders, fighting to the last. A new mechanic has been added to these events, where if you die, another friendly NPC will haul you back up on spot so you can fight again (no resurrection or corpse running required). To make the player feel as if he's part of the struggle, NPC kills count towards your own, so there is no rush for who will give the killing blow.
 
-## Future Plans
+## Update v1.1.0
 
-Further world additions and phased content will be implemented in the future, connecting the different campaign mods on offer.
-- Ghostlands war effort phased content
-- More world and landscape changes
+<img src="assets/update-110.png">
+
+A **new update is out**, bringing a lot of bug fixes, some polished events, and the Horde version of the Scythe of Elune quest line: where you experience the events leading up to the Dark Rider questline in Duskwood, and face the mysterious riders in black. To make their presence a real threat, two riders constantly patrol through Duskwood and Deadwind Pass, searching for the elusive Scythe of Elune (the roads are no longer safe, so be careful when exploring those two zones).
+
+The quest line also builds towards the Karazhan content in The Burning Crusade, promising things yet to come.
+
+Besides the new quest line, Dire Maul content has received considerable event implementation, with more interactivity as you progress through its quests.
+
 
 ## Requirements
 - AzerothCore WotLK, master branch. Developed and tested at commit `5b770ccdfaca790c0037c6ca0a753a39e0202c91` (28 Nov 2026).
